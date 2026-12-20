@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مشاهده و فیلتر تمام محصولات آرایشی mr.teechnology بر اساس دسته‌بندی، برند، محدوده قیمت و تخفیف‌ها">
+  <title>فروشگاه محصولات آرایشی | mr.teechnology</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+  <div id="site-header-host"></div>
+
+  <main>
+    <div class="page-banner-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="index.html">خانه</a> <span>›</span> <span>فروشگاه محصولات</span>
+        </nav>
+        <h1 style="font-size:1.65rem;font-weight:800;">کلکسیون محصولات آرایشی mr.teechnology</h1>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="shop-layout">
+        <!-- Sticky Desktop Filter Sidebar (Static on Mobile) -->
+        <aside class="filters-sidebar" aria-label="فیلترهای محصولات">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <strong style="font-size:1.05rem;">فیلترهای پیشرفته</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-all-filters-btn" style="color:var(--brand-primary);">پاک‌سازی همه</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title" for="shop-filter-search" style="display:block;">جستجو در نام یا برند</label>
+            <input type="search" id="shop-filter-search" class="form-control" placeholder="مثلاً رژ لب مک یا میبلین...">
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">دسته‌بندی محصولات</div>
+            <div class="filter-check-list" id="filter-categories-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">برندهای معتبر</div>
+            <div class="filter-check-list" id="filter-brands-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">محدوده قیمت (تومان)</div>
+            <div class="price-inputs-row">
+              <input type="text" id="filter-min-price" inputmode="numeric" placeholder="از قیمت">
+              <input type="text" id="filter-max-price" inputmode="numeric" placeholder="تا قیمت">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">وضعیت کالا</div>
+            <div class="filter-check-list">
+              <label class="filter-check-label">
+                <span>فقط کالاهای تخفیف‌دار</span>
+                <input type="checkbox" id="filter-discount-only">
+              </label>
+              <label class="filter-check-label">
+                <span>فقط کالاهای موجود</span>
+                <input type="checkbox" id="filter-stock-only">
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Products Grid Area -->
+        <div>
+          <div class="shop-toolbar">
+            <span id="shop-results-count" style="font-weight:700;font-size:0.92rem;">در حال بارگذاری...</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label for="shop-sort-select" style="font-size:0.86rem;color:var(--text-muted);">مرتب‌سازی:</label>
+              <select id="shop-sort-select" class="form-control" style="padding:7px 12px;width:auto;">
+                <option value="featured">پیشنهاد ویژه mr.teechnology</option>
+                <option value="newest">جدیدترین محصولات</option>
+                <option value="rating">بیشترین امتیاز مشتریان</option>
+                <option value="price-asc">ارزان‌ترین به گران‌ترین</option>
+                <option value="price-desc">گران‌ترین به ارزان‌ترین</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="shop-products-grid" id="shop-products-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/wishlist.js"></script>
+  <script src="assets/js/checkout.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

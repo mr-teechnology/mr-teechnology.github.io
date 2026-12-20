@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مدیریت حساب کاربری، سفارش‌ها و علاقه‌مندی‌ها در فروشگاه عطر mr.teechnology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mr.teechnology">
+  <meta property="og:title" content="حساب کاربری، ورود و ثبت‌نام | mr.teechnology">
+  <meta property="og:description" content="مدیریت حساب کاربری، سفارش‌ها و علاقه‌مندی‌ها در فروشگاه عطر mr.teechnology">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2308080A'/%3E%3Cpath d='M10 32L14 16l10 8 10-8 4 16H10z' fill='none' stroke='%23C5A059' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 37h24' stroke='%23E6C782' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>حساب کاربری، ورود و ثبت‌نام | mr.teechnology</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <section class="section-pad">
+    <div class="container" id="auth-page-mount"></div>
+  </section>
+
+  <div id="shared-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function togglePassVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "مخفی";
+      } else {
+        inp.type = "password";
+        btn.textContent = "نمایش";
+      }
+    }
+
+    function evaluatePasswordStrength(val) {
+      const bar = document.getElementById("pass-strength-fill");
+      const label = document.getElementById("pass-strength-text");
+      if (!bar || !label) return;
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) || /[a-z]/.test(val)) score++;
+      if (/\d/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      const widths = ["0%", "25%", "50%", "75%", "100%"];
+      const colors = ["#EF4444", "#EF4444", "#F59E0B", "#3B82F6", "#10B981"];
+      const texts = ["", "ضعیف (حداقل ۸ کاراکتر)", "متوسط (حروف و اعداد ترکیب شود)", "قوی", "بسیار ایمن"];
+      bar.style.width = widths[score];
+      bar.style.background = colors[score];
+      label.textContent = texts[score];
+      label.style.color = colors[score];
+    }
+
+    function switchAuthMode(mode) {
+      document.getElementById("tab-login-btn")?.classList.toggle("active", mode === "login");
+      document.getElementById("tab-reg-btn")?.classList.toggle("active", mode === "register");
+      const loginBox = document.getElementById("login-form-box");
+      const regBox = document.getElementById("register-form-box");
+      const recBox = document.getElementById("recovery-form-box");
+      if (loginBox) loginBox.style.display = mode === "login" ? "block" : "none";
+      if (regBox) regBox.style.display = mode === "register" ? "block" : "none";
+      if (recBox) recBox.style.display = mode === "recovery" ? "block" : "none";
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const identity = toEnDigitsSafe(document.getElementById("login-identity").value.trim());
+      const pass = document.getElementById("login-password").value;
+      const rememberMe = !!document.getElementById("login-remember")?.checked;
+      const errEl = document.getElementById("login-err");
+
+      const isPhone = /^09\d{9}$/.test(identity);
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identity);
+      if (!isPhone && !isEmail) {
+        errEl.textContent = "لطفاً شماره موبایل معتبر (09xxxxxxxxx) یا ایمیل صحیح وارد کنید.";
+        errEl.style.display = "block";
+        return;
+      }
+      if (pass.length < 6) {
+        errEl.textContent = "رمز عبور باید حداقل ۶ کاراکتر باشد.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      const passHash = simpleHashPass(pass);
+      const savedAccounts = Persistence.get("mrtech_accounts", []);
+      const normId = identity.toLowerCase();
+      const matched = savedAccounts.find(acc =>
+        String(acc.phone || "").trim() === identity ||
+        String(acc.email || "").trim().toLowerCase() === normId
+      );
+
+      if (!matched) {
+        errEl.textContent = "حسابی با این شماره موبایل یا ایمیل یافت نشد. لطفاً ابتدا ثبت‌نام کنید یا از حساب نمونه استفاده نمایید.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      if (matched.passHash && matched.passHash !== passHash) {
+        errEl.textContent = "رمز عبور وارد شده با این حساب مطابقت ندارد. از بخش فراموشی رمز می‌توانید بازیابی کنید.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      errEl.style.display = "none";
+      Persistence.set("mrtech_remembered_id", rememberMe ? identity : "", true);
+
+      const userObj = {
+        name: matched.name || "کاربر ویژه mr.teechnology",
+        phone: matched.phone || "",
+        email: matched.email || "",
+        province: matched.province || "",
+        city: matched.city || "",
+        address: matched.address || "",
+        postalCode: matched.postalCode || "",
+        joinedAt: matched.joinedAt || new Date().toLocaleDateString("fa-IR"),
+        rememberMe
+      };
+
+      Store.setUser(userObj);
+      showToast(`خوش آمدید، ${userObj.name}!`);
+      renderAuthPage();
+    }
+
+    function handleRecoverySubmit(e) {
+      e.preventDefault();
+      const target = toEnDigitsSafe(document.getElementById("rec-identity").value.trim());
+      const newPass = document.getElementById("rec-new-pass").value;
+      const msgEl = document.getElementById("rec-msg");
+
+      if (!/^09\d{9}$/.test(target) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) {
+        msgEl.style.color = "var(--danger)";
+        msgEl.textContent = "شماره موبایل یا ایمیل معتبر وارد کنید.";
+        msgEl.style.display = "block";
+        return;
+      }
+      if (newPass.length < 8) {
+        msgEl.style.color = "var(--danger)";
+        msgEl.textContent = "رمز عبور جدید باید حداقل ۸ کاراکتر باشد.";
+        msgEl.style.display = "block";
+        return;
+      }
+
+      const accounts = Persistence.get("mrtech_accounts", []);
+      const idx = accounts.findIndex(a =>
+        String(a.phone || "") === target ||
+        String(a.email || "").toLowerCase() === target.toLowerCase()
+      );
+      if (idx < 0) {
+        msgEl.style.color = "var(--danger)";
+        msgEl.textContent = "حسابی با این شماره موبایل یا ایمیل در این مرورگر یافت نشد.";
+        msgEl.style.display = "block";
+        return;
+      }
+
+      accounts[idx].passHash = simpleHashPass(newPass);
+      Persistence.set("mrtech_accounts", accounts, true);
+
+      msgEl.style.color = "var(--success)";
+      msgEl.textContent = "رمز عبور جدید با موفقیت ثبت شد. اکنون می‌توانید وارد شوید.";
+      msgEl.style.display = "block";
+      setTimeout(() => switchAuthMode("login"), 900);
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const phone = toEnDigitsSafe(document.getElementById("reg-phone").value.trim());
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const province = document.getElementById("reg-province").value.trim();
+      const city = document.getElementById("reg-city").value.trim();
+      const postalCode = toEnDigitsSafe(document.getElementById("reg-postal").value.trim());
+      const address = document.getElementById("reg-address").value.trim();
+      const pass = document.getElementById("reg-password").value;
+      const confirmPass = document.getElementById("reg-confirm").value;
+      const errEl = document.getElementById("reg-err");
+
+      if (name.length < 3) { errEl.textContent = "نام و نام خانوادگی باید حداقل ۳ حرف باشد."; errEl.style.display = "block"; return; }
+      if (!/^09\d{9}$/.test(phone)) { errEl.textContent = "شماره موبایل باید ۱۱ رقم و با 09 آغاز شود."; errEl.style.display = "block"; return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = "فرمت ایمیل وارد شده صحیح نیست."; errEl.style.display = "block"; return; }
+      if (postalCode && !/^\d{10}$/.test(postalCode)) { errEl.textContent = "کد پستی در صورت وارد شدن باید دقیقاً ۱۰ رقم باشد."; errEl.style.display = "block"; return; }
+      if (pass.length < 8) { errEl.textContent = "برای امنیت حساب، رمز عبور باید حداقل ۸ کاراکتر باشد."; errEl.style.display = "block"; return; }
+      if (pass !== confirmPass) { errEl.textContent = "تکرار رمز عبور با رمز عبور اصلی مطابقت ندارد."; errEl.style.display = "block"; return; }
+
+      const accounts = Persistence.get("mrtech_accounts", []);
+      const dupPhone = accounts.some(a => String(a.phone || "").trim() === phone);
+      const dupEmail = email && accounts.some(a => String(a.email || "").trim().toLowerCase() === email);
+      if (dupPhone || dupEmail) {
+        errEl.textContent = dupPhone
+          ? "حسابی با این شماره موبایل قبلاً ثبت شده است. لطفاً از تب «ورود به حساب» وارد شوید."
+          : "حسابی با این ایمیل قبلاً ثبت شده است. لطفاً از تب «ورود به حساب» وارد شوید.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      errEl.style.display = "none";
+      const newUser = {
+        name, phone, email, province, city, address, postalCode,
+        passHash: simpleHashPass(pass),
+        rememberMe: true,
+        joinedAt: new Date().toLocaleDateString("fa-IR")
+      };
+
+      Persistence.set("mrtech_accounts", [...accounts, newUser], true);
+      Persistence.set("mrtech_remembered_id", phone, true);
+
+      const sessionUser = { ...newUser };
+      delete sessionUser.passHash;
+      Store.setUser(sessionUser);
+
+      showToast("ثبت‌نام شما با موفقیت انجام شد. به فروشگاه عطر mr.teechnology خوش آمدید!");
+      renderAuthPage();
+    }
+
+    function handleProfileUpdate(e) {
+      e.preventDefault();
+      const user = Store.getUser();
+      if (!user) return;
+      const name = document.getElementById("prof-name").value.trim();
+      const phone = toEnDigitsSafe(document.getElementById("prof-phone").value.trim());
+      const email = document.getElementById("prof-email").value.trim().toLowerCase();
+      const province = document.getElementById("prof-province").value.trim();
+      const city = document.getElementById("prof-city").value.trim();
+      const postalCode = toEnDigitsSafe(document.getElementById("prof-postal").value.trim());
+      const address = document.getElementById("prof-address").value.trim();
+
+      if (name.length < 3) { showToast("نام و نام خانوادگی باید حداقل ۳ حرف باشد."); return; }
+      if (!/^09\d{9}$/.test(phone)) { showToast("شماره موبایل باید ۱۱ رقم و با 09 آغاز شود."); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast("فرمت ایمیل وارد شده صحیح نیست."); return; }
+      if (postalCode && !/^\d{10}$/.test(postalCode)) { showToast("کد پستی باید دقیقاً ۱۰ رقم باشد."); return; }
+
+      const updated = { ...user, name, phone, email, province, city, postalCode, address };
+      const accounts = Persistence.get("mrtech_accounts", []);
+      const idx = accounts.findIndex(a =>
+        (user.phone && String(a.phone) === String(user.phone)) ||
+        (user.email && String(a.email).toLowerCase() === String(user.email).toLowerCase())
+      );
+      if (idx >= 0) {
+        accounts[idx] = { ...accounts[idx], ...updated };
+      } else {
+        accounts.push(updated);
+      }
+      Persistence.set("mrtech_accounts", accounts, true);
+
+      Store.setUser(updated);
+      showToast("اطلاعات پروفایل و نشانی شما ذخیره شد و در فرم تسویه‌حساب نیز اعمال می‌شود.");
+      renderAuthPage();
+    }
+
+    function handleLogout() {
+      Store.logout();
+      showToast("با موفقیت از حساب کاربری خود خارج شدید.");
+      renderAuthPage();
+    }
+
+    function renderAuthPage() {
+      const mount = document.getElementById("auth-page-mount");
+      if (!mount) return;
+      const user = Store.getUser();
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab");
+      const modeParam = params.get("mode");
+
+      if (user) {
+        const wishedIds = Store.getWishlist();
+        const wishedProducts = PRODUCTS_DATA.filter(p => wishedIds.includes(p.id));
+        const orders = Store.getOrders();
+
+        mount.innerHTML = `
+          <h1 class="sr-only">پنل کاربری mr.teechnology</h1>
+          <div class="auth-dashboard-grid">
+            <div class="auth-profile-card">
+              <div style="width:74px;height:74px;border-radius:50%;background:rgba(197,160,89,0.16);border:1px solid var(--gold-primary);display:grid;place-items:center;margin:0 auto 14px;font-size:1.7rem;color:var(--gold-light);">✦</div>
+              <h2 style="font-size:1.2rem;">${escapeHtml(user.name)}</h2>
+              <p style="color:var(--text-secondary);font-size:0.84rem;margin:4px 0 14px;" dir="ltr">${escapeHtml(user.phone || "شماره ثبت نشده")}</p>
+              <span class="promo-pill">عضو باشگاه مشتریان VIP</span>
+              <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-subtle);text-align:right;font-size:0.84rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:8px;">
+                <div>ایمیل: <strong style="color:var(--text-primary);">${escapeHtml(user.email || "ثبت نشده")}</strong></div>
+                <div>استان و شهر: <strong style="color:var(--text-primary);">${escapeHtml([user.province, user.city].filter(Boolean).join(" / ") || "ثبت نشده")}</strong></div>
+                <div>کد پستی: <strong style="color:var(--text-primary);" dir="ltr">${escapeHtml(user.postalCode || "ثبت نشده")}</strong></div>
+                <div>تاریخ عضویت: <strong style="color:var(--text-primary);">${escapeHtml(user.joinedAt || "-")}</strong></div>
+              </div>
+              <a href="cart.html" class="btn-gold-solid" style="width:100%;margin-top:18px;padding:10px;">رفتن به سبد خرید و تسویه</a>
+              <button type="button" onclick="handleLogout()" class="btn-gold-outline" style="width:100%;justify-content:center;margin-top:10px;">خروج از حساب کاربری</button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:26px;">
+              <form onsubmit="handleProfileUpdate(event)" style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+                  <h3 style="color:var(--gold-light);">ویرایش اطلاعات پروفایل و نشانی ارسال</h3>
+                  <span style="font-size:0.76rem;color:var(--text-secondary);">اطلاعات این بخش به‌صورت خودکار در صفحه تسویه‌حساب پر می‌شود</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label for="prof-name">نام و نام خانوادگی *</label>
+                    <input type="text" id="prof-name" required class="luxury-input" value="${escapeHtml(user.name || "")}">
+                  </div>
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label for="prof-phone">شماره موبایل *</label>
+                    <input type="tel" id="prof-phone" required class="luxury-input" value="${escapeHtml(user.phone || "")}" placeholder="09123456789" dir="ltr">
+                  </div>
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label for="prof-email">ایمیل</label>
+                    <input type="email" id="prof-email" class="luxury-input" value="${escapeHtml(user.email || "")}" placeholder="name@example.com" dir="ltr">
+                  </div>
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label for="prof-province">استان</label>
+                    <input type="text" id="prof-province" class="luxury-input" value="${escapeHtml(user.province || "")}" placeholder="مثلاً: تهران">
+                  </div>
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label for="prof-city">شهر</label>
+                    <input type="text" id="prof-city" class="luxury-input" value="${escapeHtml(user.city || "")}" placeholder="مثلاً: تهران">
+                  </div>
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label for="prof-postal">کد پستی ۱۰ رقمی</label>
+                    <input type="text" id="prof-postal" class="luxury-input" value="${escapeHtml(user.postalCode || "")}" placeholder="1234567890" dir="ltr">
+                  </div>
+                </div>
+                <div class="form-field" style="margin-bottom:16px;">
+                  <label for="prof-address">آدرس کامل پستی</label>
+                  <input type="text" id="prof-address" class="luxury-input" value="${escapeHtml(user.address || "")}" placeholder="خیابان، کوچه، پلاک، واحد...">
+                </div>
+                <button type="submit" class="btn-gold-solid" style="padding:11px 24px;">ذخیره تغییرات پروفایل</button>
+              </form>
+
+              <div id="orders-section-box" style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:24px;">
+                <h3 style="color:var(--gold-light);margin-bottom:16px;">تاریخچه سفارش‌های شما (${orders.length.toLocaleString("fa-IR")})</h3>
+                ${!orders.length ? `<p style="color:var(--text-secondary);font-size:0.9rem;">هنوز سفارشی ثبت نکرده‌اید.</p>` : orders.map(o => `
+                  <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;margin-bottom:12px;">
+                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                      <strong>کد سفارش: <span class="gold-text">${escapeHtml(o.orderId)}</span></strong>
+                      <span style="color:var(--success);font-size:0.84rem;">● ${escapeHtml(o.status)}</span>
+                    </div>
+                    <div style="font-size:0.84rem;color:var(--text-secondary);">تاریخ: ${escapeHtml(o.date)} | مبلغ کل: ${formatPrice(o.total)}</div>
+                    ${o.recipientName ? `<div style="font-size:0.8rem;color:var(--text-secondary);margin-top:4px;">گیرنده: ${escapeHtml(o.recipientName)} (${escapeHtml(o.recipientPhone || "")}) — ${escapeHtml(o.address || "")}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+
+              <div id="wishlist-section-box" style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:20px;padding:24px;">
+                <h3 style="color:var(--gold-light);margin-bottom:16px;">لیست عطرهای موردعلاقه (${wishedProducts.length.toLocaleString("fa-IR")})</h3>
+                ${!wishedProducts.length ? `<p style="color:var(--text-secondary);font-size:0.9rem;">هنوز عطری را به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>` : `
+                  <div class="products-grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr));">
+                    ${wishedProducts.map(renderProductCard).join("")}
+                  </div>
+                `}
+              </div>
+
+              <div style="background:rgba(16,16,18,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:16px 20px;font-size:0.8rem;color:var(--text-secondary);line-height:1.8;">
+                <strong style="color:var(--gold-light);">توضیح فنی درباره ذخیره‌سازی اطلاعات:</strong>
+                این نسخه به‌عنوان قالب Front-End طراحی شده و اطلاعات نشست و سفارش‌ها را صرفاً به‌صورت نمایشی در حافظه مرورگر (<span dir="ltr">localStorage / sessionStorage</span>) نگهداری می‌کند. برای استفاده تجاری با احراز هویت و تراکنش مالی واقعی، اتصال به سرور امن ضروری است.
+              </div>
+            </div>
+          </div>
+        `;
+        initScrollReveal();
+
+        if (tabParam === "wishlist") {
+          setTimeout(() => {
+            document.getElementById("wishlist-section-box")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 180);
+        }
+        return;
+      }
+
+      const rememberedId = Persistence.get("mrtech_remembered_id", "");
+      const restrictedTabs = new Set(["profile", "orders", "wishlist"]);
+      const needsLoginNotice = tabParam && restrictedTabs.has(tabParam);
+
+      mount.innerHTML = `
+        <div class="auth-wrapper" style="max-width:560px;">
+          ${needsLoginNotice ? `
+            <div style="background:rgba(214,181,108,0.12);border:1px solid rgba(214,181,108,0.45);color:var(--gold-light);border-radius:12px;padding:12px 16px;font-size:0.84rem;text-align:center;margin-bottom:18px;">
+              برای مشاهده اطلاعات حساب کاربری، سفارش‌ها و علاقه‌مندی‌های شخصی، ابتدا وارد حساب خود شوید.
+            </div>
+          ` : ""}
+          <div style="text-align:center;margin-bottom:22px;">
+            <h1 class="en-brand gold-text" style="font-size:1.35rem;font-weight:700;letter-spacing:0.06em;">mr.teechnology VIP CLUB</h1>
+            <p style="color:var(--text-secondary);font-size:0.86rem;margin-top:6px;">
+              وارد حساب خود شوید یا عضو باشگاه مشتریان عمارت عطر mr.teechnology شوید
+            </p>
+          </div>
+
+          <div class="auth-tabs">
+            <button type="button" id="tab-login-btn" class="auth-tab-btn active" onclick="switchAuthMode('login')">ورود به حساب</button>
+            <button type="button" id="tab-reg-btn" class="auth-tab-btn" onclick="switchAuthMode('register')">ثبت‌نام جدید</button>
+          </div>
+
+          <form id="login-form-box" onsubmit="handleLoginSubmit(event)">
+            <div class="form-field">
+              <label for="login-identity">شماره موبایل یا ایمیل *</label>
+              <input type="text" id="login-identity" required class="luxury-input" value="${escapeHtml(rememberedId || "")}" placeholder="09123456789 یا demo@mrteechnology.ir" dir="ltr">
+            </div>
+            <div class="form-field">
+              <label for="login-password">رمز عبور *</label>
+              <div class="input-control-wrap">
+                <input type="password" id="login-password" required class="luxury-input" placeholder="••••••••" dir="ltr">
+                <button type="button" class="toggle-pass-btn" onclick="togglePassVisibility('login-password', this)">نمایش</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--text-secondary);margin-bottom:18px;flex-wrap:wrap;gap:8px;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="login-remember" ${rememberedId ? "checked" : ""} style="accent-color:var(--gold-primary);"> مرا به خاطر بسپار
+              </label>
+              <a href="#" onclick="switchAuthMode('recovery');return false;" style="color:var(--gold-primary);">فراموشی رمز عبور؟</a>
+            </div>
+            <p id="login-err" class="field-error-msg" style="margin-bottom:12px;"></p>
+            <button type="submit" class="btn-gold-solid" style="width:100%;padding:14px;">ورود به حساب کاربری</button>
+            <div style="margin-top:14px;padding:10px 14px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:10px;font-size:0.78rem;color:var(--text-secondary);text-align:center;">
+              حساب آزمایشی آماده تست: <strong dir="ltr">09123456789</strong> (یا <strong dir="ltr">demo@mrteechnology.ir</strong>) — رمز: <strong dir="ltr">Demo@1234</strong>
+            </div>
+          </form>
+
+          <form id="recovery-form-box" style="display:none;" onsubmit="handleRecoverySubmit(event)">
+            <h4 style="color:var(--gold-light);margin-bottom:12px;">بازیابی و تعیین رمز عبور جدید</h4>
+            <div class="form-field">
+              <label for="rec-identity">شماره موبایل یا ایمیل حساب *</label>
+              <input type="text" id="rec-identity" required class="luxury-input" placeholder="09123456789 یا demo@mrteechnology.ir" dir="ltr">
+            </div>
+            <div class="form-field">
+              <label for="rec-new-pass">رمز عبور جدید (حداقل ۸ کاراکتر) *</label>
+              <input type="password" id="rec-new-pass" required class="luxury-input" placeholder="رمز عبور جدید" dir="ltr">
+            </div>
+            <p id="rec-msg" class="field-error-msg" style="margin-bottom:12px;"></p>
+            <button type="submit" class="btn-gold-solid" style="width:100%;padding:13px;margin-bottom:10px;">ثبت رمز عبور جدید</button>
+            <button type="button" class="btn-gold-outline" style="width:100%;justify-content:center;padding:10px;" onclick="switchAuthMode('login')">بازگشت به فرم ورود</button>
+          </form>
+
+          <form id="register-form-box" style="display:none;" onsubmit="handleRegisterSubmit(event)">
+            <div class="checkout-two-col">
+              <div class="form-field">
+                <label for="reg-name">نام و نام خانوادگی *</label>
+                <input type="text" id="reg-name" required class="luxury-input" placeholder="مثلاً: آریا علی‌زاده">
+              </div>
+              <div class="form-field">
+                <label for="reg-phone">شماره موبایل *</label>
+                <input type="tel" id="reg-phone" required class="luxury-input" placeholder="09123456789" dir="ltr">
+              </div>
+            </div>
+            <div class="checkout-two-col">
+              <div class="form-field">
+                <label for="reg-email">ایمیل</label>
+                <input type="email" id="reg-email" class="luxury-input" placeholder="name@example.com" dir="ltr">
+              </div>
+              <div class="form-field">
+                <label for="reg-postal">کد پستی ۱۰ رقمی</label>
+                <input type="text" id="reg-postal" class="luxury-input" placeholder="1234567890" dir="ltr">
+              </div>
+            </div>
+            <div class="checkout-two-col">
+              <div class="form-field">
+                <label for="reg-province">استان</label>
+                <input type="text" id="reg-province" class="luxury-input" placeholder="مثلاً: تهران">
+              </div>
+              <div class="form-field">
+                <label for="reg-city">شهر</label>
+                <input type="text" id="reg-city" class="luxury-input" placeholder="مثلاً: تهران">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="reg-address">آدرس کامل پستی</label>
+              <input type="text" id="reg-address" class="luxury-input" placeholder="خیابان، کوچه، پلاک، واحد...">
+            </div>
+            <div class="form-field">
+              <label for="reg-password">رمز عبور (حداقل ۸ کاراکتر ترکیبی) *</label>
+              <div class="input-control-wrap">
+                <input type="password" id="reg-password" required class="luxury-input" placeholder="حداقل ۸ کاراکتر" dir="ltr" oninput="evaluatePasswordStrength(this.value)">
+                <button type="button" class="toggle-pass-btn" onclick="togglePassVisibility('reg-password', this)">نمایش</button>
+              </div>
+              <div class="strength-meter"><div id="pass-strength-fill" class="strength-fill"></div></div>
+              <div id="pass-strength-text" style="font-size:0.75rem;margin-top:4px;"></div>
+            </div>
+            <div class="form-field">
+              <label for="reg-confirm">تکرار رمز عبور *</label>
+              <input type="password" id="reg-confirm" required class="luxury-input" placeholder="تکرار مجدد رمز عبور" dir="ltr">
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-secondary);margin-bottom:16px;cursor:pointer;">
+              <input type="checkbox" required checked style="accent-color:var(--gold-primary);">
+              قوانین و شرایط استفاده از خدمات فروشگاه عطر mr.teechnology را می‌پذیرم.
+            </label>
+            <p id="reg-err" class="field-error-msg" style="margin-bottom:12px;"></p>
+            <button type="submit" class="btn-gold-solid" style="width:100%;padding:14px;">ایجاد حساب کاربری و عضویت</button>
+          </form>
+
+          <p style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:0.76rem;color:var(--text-secondary);text-align:center;line-height:1.7;">
+            این بخش جهت نمایش و تست رابط کاربری قالب در مرورگر پیاده‌سازی شده است و فاقد احراز هویت سمت سرور است.
+          </p>
+        </div>
+      `;
+
+      if (modeParam === "register") {
+        switchAuthMode("register");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", renderAuthPage);
+  </script>
+</body>
+</html>

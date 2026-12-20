@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مشاهده، مقایسه و فیلتر تخصصی عطرهای اورجینال و نیش در فروشگاه mr.teechnology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mr.teechnology">
+  <meta property="og:title" content="فروشگاه و دسته‌بندی عطرها | mr.teechnology">
+  <meta property="og:description" content="مشاهده، مقایسه و فیلتر تخصصی عطرهای اورجینال و نیش در فروشگاه mr.teechnology">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2308080A'/%3E%3Cpath d='M10 32L14 16l10 8 10-8 4 16H10z' fill='none' stroke='%23C5A059' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 37h24' stroke='%23E6C782' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>فروشگاه و دسته‌بندی عطرها | mr.teechnology</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <section class="page-hero-bar">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">خانه</a>
+        <span>/</span>
+        <span id="shop-breadcrumb">فروشگاه عطر و ادکلن</span>
+      </nav>
+      <h1 id="shop-page-title" class="section-heading" style="margin-bottom:6px;">تمام عطرها و کالکشن‌های لوکس</h1>
+      <p id="shop-page-subtitle" style="color:var(--text-secondary);font-size:0.95rem;display:none;"></p>
+    </div>
+  </section>
+
+  <section class="section-pad" style="padding-top:36px;">
+    <div class="container shop-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filter-sidebar">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <h3 style="font-size:1.05rem;">فیلترهای هوشمند</h3>
+          <button type="button" onclick="resetShopFilters()" style="background:none;border:none;color:var(--gold-primary);font-size:0.8rem;cursor:pointer;">پاک‌سازی همه</button>
+        </div>
+
+        <div class="filter-group" id="cat-filter-group">
+          <h4>دسته‌بندی عطرها</h4>
+        </div>
+
+        <div class="filter-group">
+          <h4>برندهای عطرسازی</h4>
+          <div id="brand-filter-list"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>طبع رایحه</h4>
+          <label class="filter-option">
+            <span><input type="checkbox" class="temper-cb" value="گرم" onchange="applyShopFilters()"> گرم و ادویه‌ای</span>
+          </label>
+          <label class="filter-option">
+            <span><input type="checkbox" class="temper-cb" value="معتدل" onchange="applyShopFilters()"> معتدل و چهارفصل</span>
+          </label>
+          <label class="filter-option">
+            <span><input type="checkbox" class="temper-cb" value="خنک" onchange="applyShopFilters()"> خنک و دریایی</span>
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h4>سقف بودجه (تومان)</h4>
+          <input type="range" id="price-range-slider" min="7000000" max="28000000" step="500000" value="28000000" style="width:100%;accent-color:var(--gold-primary);" oninput="updatePriceLabel(this.value);applyShopFilters();">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--gold-light);margin-top:6px;">
+            <span>۷ میلیون</span>
+            <span id="price-range-val">تا ۲۸,۰۰۰,۰۰۰ تومان</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Products Area -->
+      <div>
+        <div class="shop-toolbar">
+          <div style="font-size:0.9rem;color:var(--text-secondary);">
+            نمایش <strong id="results-count" style="color:var(--gold-light);">۲۳</strong> عطر اورجینال
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <label for="sort-select" style="font-size:0.84rem;color:var(--text-secondary);">مرتب‌سازی:</label>
+            <select id="sort-select" class="luxury-select" onchange="applyShopFilters()">
+              <option value="featured">پیشنهاد ویژه mr.teechnology</option>
+              <option value="rating">محبوب‌ترین و بیشترین امتیاز</option>
+              <option value="price-asc">ارزان‌ترین به گران‌ترین</option>
+              <option value="price-desc">گران‌ترین به ارزان‌ترین</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="shop-products-grid" class="products-grid four-cols"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="shared-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    let activeSearchQuery = "";
+    let onlyDiscounted = false;
+
+    function updatePriceLabel(val) {
+      document.getElementById("price-range-val").textContent = "تا " + Number(val).toLocaleString("fa-IR") + " تومان";
+    }
+
+    function applyShopFilters() {
+      const selectedCat = document.querySelector('input[name="catFilter"]:checked')?.value || "all";
+      const checkedBrands = [...document.querySelectorAll(".brand-cb:checked")].map(el => el.value);
+      const checkedTempers = [...document.querySelectorAll(".temper-cb:checked")].map(el => el.value);
+      const maxPrice = Number(document.getElementById("price-range-slider").value);
+      const sortBy = document.getElementById("sort-select").value;
+
+      const titleEl = document.getElementById("shop-page-title");
+      const subEl = document.getElementById("shop-page-subtitle");
+      const crumbEl = document.getElementById("shop-breadcrumb");
+
+      if (activeSearchQuery) {
+        titleEl.textContent = `نتایج جستجو برای «${activeSearchQuery}»`;
+        subEl.style.display = "none";
+        crumbEl.textContent = "نتایج جستجو";
+      } else if (selectedCat !== "all" && CATEGORIES_DATA[selectedCat]) {
+        const c = CATEGORIES_DATA[selectedCat];
+        titleEl.textContent = c.title;
+        subEl.textContent = c.subtitle;
+        subEl.style.display = "block";
+        crumbEl.textContent = c.title;
+      } else {
+        titleEl.textContent = "تمام عطرها و کالکشن‌های لوکس";
+        subEl.textContent = "";
+        subEl.style.display = "none";
+        crumbEl.textContent = "فروشگاه عطر و ادکلن";
+      }
+
+      let basePool = activeSearchQuery
+        ? searchProductsByQuery(activeSearchQuery).products
+        : getProductsByCategory(selectedCat);
+
+      let filtered = basePool.filter(p => {
+        if (activeSearchQuery && selectedCat !== "all") {
+          const inCat = p.category === selectedCat || (Array.isArray(p.categories) && p.categories.includes(selectedCat));
+          if (!inCat) return false;
+        }
+        if (checkedBrands.length && !checkedBrands.includes(p.brand)) return false;
+        if (checkedTempers.length && !checkedTempers.some(t => p.temper.includes(t))) return false;
+        if (onlyDiscounted && (!p.discount || p.discount <= 0)) return false;
+        if (p.price > maxPrice) return false;
+        return true;
+      });
+
+      if (sortBy === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      else if (sortBy === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById("results-count").textContent = filtered.length.toLocaleString("fa-IR");
+      const grid = document.getElementById("shop-products-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:16px;padding:48px;text-align:center;">
+          <p style="margin-bottom:14px;color:var(--text-secondary);">محصولی با فیلترهای انتخابی شما یافت نشد.</p>
+          <button type="button" class="btn-gold-outline" onclick="resetShopFilters()">نمایش همه محصولات</button>
+        </div>`;
+      } else {
+        grid.innerHTML = filtered.map(renderProductCard).join("");
+      }
+      initScrollReveal();
+    }
+
+    function resetShopFilters() {
+      activeSearchQuery = "";
+      onlyDiscounted = false;
+      const allRadio = document.querySelector('input[name="catFilter"][value="all"]');
+      if (allRadio) allRadio.checked = true;
+      document.querySelectorAll(".brand-cb, .temper-cb").forEach(cb => cb.checked = false);
+      const slider = document.getElementById("price-range-slider");
+      slider.value = 28000000;
+      updatePriceLabel(28000000);
+      try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
+      applyShopFilters();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const catGroup = document.getElementById("cat-filter-group");
+      const totalCnt = PRODUCTS_DATA.length.toLocaleString("fa-IR");
+      catGroup.innerHTML = `
+        <h4>دسته‌بندی عطرها</h4>
+        <label class="filter-option">
+          <span><input type="radio" name="catFilter" value="all" checked onchange="applyShopFilters()"> همه دسته‌بندی‌ها</span>
+          <span>(${totalCnt})</span>
+        </label>
+        ${Object.values(CATEGORIES_DATA).map(c => {
+          const cnt = getProductsByCategory(c.slug).length.toLocaleString("fa-IR");
+          return `
+            <label class="filter-option">
+              <span><input type="radio" name="catFilter" value="${c.slug}" onchange="applyShopFilters()"> ${c.title}</span>
+              <span>(${cnt})</span>
+            </label>
+          `;
+        }).join("")}
+      `;
+
+      const brands = [...new Set(PRODUCTS_DATA.map(p => p.brand))];
+      document.getElementById("brand-filter-list").innerHTML = brands.map(b => `
+        <label class="filter-option">
+          <span><input type="checkbox" class="brand-cb" value="${b}" onchange="applyShopFilters()"> <span class="en-serif">${b}</span></span>
+        </label>
+      `).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get("cat");
+      const brandParam = params.get("brand");
+      const qParam = params.get("q");
+      const discParam = params.get("discount");
+
+      if (qParam) activeSearchQuery = qParam.trim();
+      if (discParam === "1") onlyDiscounted = true;
+      if (catParam && document.querySelector(`input[name="catFilter"][value="${catParam}"]`)) {
+        document.querySelector(`input[name="catFilter"][value="${catParam}"]`).checked = true;
+      }
+      if (brandParam) {
+        document.querySelectorAll(".brand-cb").forEach(cb => {
+          if (cb.value.toLowerCase() === brandParam.toLowerCase()) cb.checked = true;
+        });
+      }
+      applyShopFilters();
+    });
+  </script>
+</body>
+</html>

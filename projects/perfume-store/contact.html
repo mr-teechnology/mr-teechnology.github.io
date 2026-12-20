@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ارتباط با کارشناسان عطر و واحد پشتیبانی فروشگاه mr.teechnology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mr.teechnology">
+  <meta property="og:title" content="تماس با ما و مشاوره عطر | mr.teechnology">
+  <meta property="og:description" content="ارتباط با کارشناسان عطر و واحد پشتیبانی فروشگاه mr.teechnology">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2308080A'/%3E%3Cpath d='M10 32L14 16l10 8 10-8 4 16H10z' fill='none' stroke='%23C5A059' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 37h24' stroke='%23E6C782' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>تماس با ما و مشاوره عطر | mr.teechnology</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="page-hero-bar">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span>تماس با ما</span></nav>
+      <h1 class="section-heading">ارتباط با کارشناسان عطر mr.teechnology</h1>
+    </div>
+  </section>
+  <section class="section-pad">
+    <div class="container contact-split-grid">
+      <form id="contact-form" onsubmit="handleContactSubmit(event)" style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:20px;padding:28px;">
+        <h3 style="color:var(--gold-light);margin-bottom:16px;">درخواست مشاوره رایگان انتخاب عطر</h3>
+        <div class="form-field"><label for="cnt-name">نام شما *</label><input type="text" id="cnt-name" required class="luxury-input" placeholder="نام و نام خانوادگی"></div>
+        <div class="form-field"><label for="cnt-phone">شماره تماس *</label><input type="tel" id="cnt-phone" required class="luxury-input" placeholder="09123456789" dir="ltr"></div>
+        <div class="form-field"><label for="cnt-msg">رایحه‌های مورد علاقه یا پیام شما *</label><textarea id="cnt-msg" rows="4" required class="luxury-input" placeholder="توضیحات یا سوال خود را بنویسید..."></textarea></div>
+        <button type="submit" class="btn-gold-solid" style="width:100%;">ارسال درخواست مشاوره</button>
+      </form>
+      <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
+        <h3 style="color:var(--gold-light);">اطلاعات تماس بوتیک مرکزی mr.teechnology</h3>
+        <p style="color:var(--text-secondary);">تلفن مشاوره و پشتیبانی: <strong style="color:var(--text-primary);">۰۲۱-۸۸۴۴۲۰۲۰</strong></p>
+        <p style="color:var(--text-secondary);">ایمیل پشتیبانی: <strong class="en-serif" style="color:var(--text-primary);">support@mrteechnology.ir</strong></p>
+        <p style="color:var(--text-secondary);">ساعات پاسخگویی: همه‌روزه از ساعت ۱۰ صبح تا ۲۲ شب</p>
+      </div>
+    </div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("cnt-name").value.trim();
+      const phone = toEnDigitsSafe(document.getElementById("cnt-phone").value.trim());
+      const message = document.getElementById("cnt-msg").value.trim();
+      if (name.length < 2) { showToast("لطفاً نام معتبر وارد کنید."); return; }
+      if (!/^0\d{9,10}$/.test(phone)) { showToast("لطفاً شماره تماس معتبر وارد کنید."); return; }
+      if (message.length < 5) { showToast("لطفاً متن پیام خود را کامل‌تر بنویسید."); return; }
+      const ticket = "MRT-" + Math.floor(10000 + Math.random() * 90000);
+      const msgs = Persistence.get("mrtech_messages", []);
+      Persistence.set("mrtech_messages", [{ ticket, name, phone, message, date: new Date().toLocaleDateString("fa-IR") }, ...msgs], true);
+      showToast(`پیام شما برای کارشناسان mr.teechnology ثبت شد (کد پیگیری: ${ticket}).`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

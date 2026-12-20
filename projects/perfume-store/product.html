@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مشخصات فنی، هرم بویایی، دیدگاه مشتریان و خرید عطر اورجینال در mr.teechnology">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mr.teechnology">
+  <meta property="og:title" content="مشخصات و خرید عطر | mr.teechnology">
+  <meta property="og:description" content="مشخصات فنی، هرم بویایی، دیدگاه مشتریان و خرید عطر اورجینال در mr.teechnology">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2308080A'/%3E%3Cpath d='M10 32L14 16l10 8 10-8 4 16H10z' fill='none' stroke='%23C5A059' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 37h24' stroke='%23E6C782' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>مشخصات و خرید عطر | mr.teechnology</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/product-redesign.css">
+</head>
+<body class="product-redesign-body">
+  <!-- هدر مشترک فروشگاه -->
+  <div id="shared-header"></div>
+
+  <!-- مسیر راهنما (Breadcrumb) -->
+  <div class="pdp-breadcrumb-bar">
+    <div class="container">
+      <nav class="pdp-breadcrumb" aria-label="مسیر صفحه">
+        <a href="index.html">خانه</a>
+        <span class="crumb-sep">›</span>
+        <a href="shop.html">محصولات</a>
+        <span class="crumb-sep">›</span>
+        <a id="prod-brand-crumb" href="shop.html">برند</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی صفحه محصول -->
+  <main class="pdp-main-wrapper">
+    <div class="container">
+
+      <!-- بخش معرفی محصول (PRODUCT HERO — نمایش سه‌بعدی نرم و کلیک برای بزرگ‌نمایی) -->
+      <section id="pdp-hero-mount" class="pdp-hero-section" aria-label="معرفی محصول"></section>
+
+      <!-- بخش هرم بویایی (FRAGRANCE NOTES) -->
+      <section class="pdp-section-block" aria-label="هرم بویایی">
+        <div class="pdp-section-heading">
+          <div class="pdp-heading-line-row">
+            <span class="pdp-gold-line"></span>
+            <h2>هرم بویایی</h2>
+            <span class="pdp-gold-line"></span>
+          </div>
+          <span class="pdp-heading-en">FRAGRANCE NOTES</span>
+        </div>
+        <div id="pdp-notes-mount" class="pdp-notes-grid"></div>
+      </section>
+
+      <!-- بخش مشخصات عطر (FRAGRANCE CHARACTERISTICS) -->
+      <section class="pdp-section-block" aria-label="مشخصات عطر">
+        <div class="pdp-section-heading">
+          <div class="pdp-heading-line-row">
+            <span class="pdp-gold-line"></span>
+            <h2>مشخصات عطر</h2>
+            <span class="pdp-gold-line"></span>
+          </div>
+          <span class="pdp-heading-en">FRAGRANCE CHARACTERISTICS</span>
+        </div>
+        <div id="pdp-chars-mount" class="pdp-chars-grid"></div>
+      </section>
+
+      <!-- بخش داستان عطر (THE FRAGRANCE STORY) -->
+      <section class="pdp-section-block" aria-label="داستان عطر">
+        <div id="pdp-story-mount" class="pdp-story-banner"></div>
+      </section>
+
+      <!-- بخش نظرات مشتریان (CUSTOMER REVIEWS) -->
+      <section class="pdp-section-block" aria-label="نظرات مشتریان">
+        <div class="pdp-section-heading">
+          <div class="pdp-heading-line-row">
+            <span class="pdp-gold-line"></span>
+            <h2>نظرات مشتریان</h2>
+            <span class="pdp-gold-line"></span>
+          </div>
+          <span class="pdp-heading-en">CUSTOMER REVIEWS</span>
+        </div>
+        <div id="pdp-reviews-mount"></div>
+      </section>
+
+      <!-- بخش محصولات مشابه (RELATED PRODUCTS) -->
+      <section class="pdp-section-block pdp-related-section" aria-label="محصولات مشابه">
+        <div class="pdp-section-heading">
+          <div class="pdp-heading-line-row">
+            <span class="pdp-gold-line"></span>
+            <h2>محصولات مشابه</h2>
+            <span class="pdp-gold-line"></span>
+          </div>
+          <span class="pdp-heading-en">RELATED PRODUCTS</span>
+        </div>
+        <div id="pdp-related-mount" class="pdp-related-grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- مودال ثبت نظر جدید -->
+  <div id="pdp-review-modal" class="modal-box" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <span class="section-kicker">ثبت تجربه خرید و رایحه</span>
+      <button type="button" class="icon-action-btn" onclick="closeReviewModal()">✕</button>
+    </div>
+    <form onsubmit="submitPdpReview(event)">
+      <div class="form-field">
+        <label for="pdp-rev-name">نام و نام خانوادگی *</label>
+        <input type="text" id="pdp-rev-name" required class="luxury-input" placeholder="مثلاً: علی رضایی">
+      </div>
+      <div class="form-field">
+        <label for="pdp-rev-rating">امتیاز شما به این عطر *</label>
+        <select id="pdp-rev-rating" class="luxury-select" style="width:100%;padding:11px 14px;">
+          <option value="5">★★★★★ (۵ از ۵ — فوق‌العاده)</option>
+          <option value="4">★★★★☆ (۴ از ۵ — بسیار خوب)</option>
+          <option value="3">★★★☆☆ (۳ از ۵ — متوسط)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="pdp-rev-text">متن دیدگاه شما *</label>
+        <textarea id="pdp-rev-text" required rows="3" class="luxury-input" placeholder="تجربه خود درباره ماندگاری، پخش بو و اصالت کالا را بنویسید..."></textarea>
+      </div>
+      <button type="submit" class="btn-gold-solid" style="width:100%;padding:13px;">ثبت دیدگاه در صفحه محصول</button>
+    </form>
+  </div>
+
+  <!-- فوتر مشترک فروشگاه -->
+  <div id="shared-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    let activeProduct = null;
+    let selectedVolIdx = 0;
+    let selectedQty = 1;
+    let reviewSlideOffset = 0;
+
+    function formatVolumeLabel(rawSize) {
+      const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+      const normalized = String(rawSize || "").replace(/[۰-۹]/g, d => persianDigits.indexOf(d));
+      const numMatch = normalized.match(/\d+/);
+      return numMatch ? `${numMatch[0]}ml` : rawSize;
+    }
+
+    function getProductEnglishMeta(p) {
+      const isWomen = p.category === "women" || (p.categories && p.categories.includes("women") && !p.categories.includes("men"));
+      const isMen = p.category === "men" || (p.categories && p.categories.includes("men") && !p.categories.includes("women"));
+      let genderFa = "مردانه و زنانه";
+      let genderEn = "Unisex";
+      if (isWomen) { genderFa = "زنانه"; genderEn = "Women"; }
+      else if (isMen) { genderFa = "مردانه"; genderEn = "Men"; }
+
+      const concMap = {
+        "Eau de Parfum": { fa: "ادوپرفیوم", en: "Eau de Parfum" },
+        "Private Blend": { fa: "ادوپرفیوم", en: "Eau de Parfum" },
+        "Parfum": { fa: "پارفوم", en: "Parfum" },
+        "Extrait de Parfum": { fa: "اکستریت د پارفوم", en: "Extrait de Parfum" },
+        "EDP Intense": { fa: "ادوپرفیوم اینتنس", en: "EDP Intense" },
+        "Parfum Elixir": { fa: "پارفوم الکسیر", en: "Parfum Elixir" },
+        "Parfum d'eau": { fa: "پارفوم دو", en: "Parfum d'eau" },
+        "Niche Formula": { fa: "ادوتویلت نیش", en: "Niche Formula" }
+      };
+      const conc = concMap[p.concentration] || { fa: "ادوپرفیوم", en: p.concentration || "Eau de Parfum" };
+
+      const temperEnMap = [
+        ["گرم و وانیلی", "Warm & Sweet"],
+        ["گرم و شیرین", "Warm & Sweet"],
+        ["گرم و ادویه‌ای", "Warm & Spicy"],
+        ["گرم و چوبی", "Warm & Woody"],
+        ["گرم و چرمی", "Warm & Leathery"],
+        ["گرم و شرقی", "Warm & Oriental"],
+        ["گرم و اشرافی", "Warm & Amber"],
+        ["گرم و اغواگر", "Warm & Sensual"],
+        ["گرم و سلطنتی", "Warm & Royal"],
+        ["گرم و آروماتیک", "Warm & Aromatic"],
+        ["خنک و مرکباتی", "Fresh & Citrus"],
+        ["خنک و دریایی", "Fresh & Aquatic"],
+        ["خنک و گلی", "Fresh & Floral"],
+        ["خنک و آروماتیک", "Fresh & Aromatic"],
+        ["خنک و چوبی", "Fresh & Woody"],
+        ["معتدل و خنک", "Moderate & Fresh"],
+        ["معتدل و شیرین", "Moderate & Sweet"],
+        ["معتدل و شیک", "Chic & Balanced"],
+        ["معتدل و چوبی", "Balanced & Woody"],
+        ["معتدل و تلخ", "Dry & Woody"]
+      ];
+      const foundTemper = temperEnMap.find(([fa]) => p.temper && p.temper.includes(fa));
+      const temperEn = foundTemper ? foundTemper[1] : "Luxury Accord";
+
+      const familyEnMap = [
+        ["وانیلی کهربایی نیش", "Vanilla Amber"],
+        ["کهربایی گلی نیش", "Amber Floral"],
+        ["گلی شرقی", "Floral Oriental"],
+        ["شرقی گلی", "Floral Oriental"],
+        ["شرقی وانیلی", "Oriental Vanilla"],
+        ["شرقی فوژه", "Oriental Fougère"],
+        ["چوبی آروماتیک", "Woody Aromatic"],
+        ["چوبی معدنی", "Woody Mineral"],
+        ["چوبی دریایی", "Woody Marine"],
+        ["چوبی چرمی نیش", "Woody Leather"],
+        ["چوبی مشکی مینیمال", "Woody Musk"],
+        ["عودی چوبی لوکس", "Oud & Woody"],
+        ["عودی رزی نیش", "Oud & Rose"],
+        ["چرمی ادویه‌ای نیش", "Leather Spicy"],
+        ["عسلی چوبی گورماند نیش", "Honey Gourmand"],
+        ["میوه‌ای چوبی نیش", "Fruity Chypre"],
+        ["گلی میوه‌ای گورماند", "Floral Gourmand"],
+        ["گلی میوه‌ای شیپره", "Floral Chypre"],
+        ["گلی چوبی مشکی", "Floral Woody"],
+        ["گلی سفید", "White Floral"],
+        ["دریایی آروماتیک", "Marine Aromatic"],
+        ["فوژه آروماتیک", "Aromatic Fougère"],
+        ["شیپره میوه‌ای", "Fruity Chypre"]
+      ];
+      const foundFamily = familyEnMap.find(([fa]) => p.family && p.family.includes(fa));
+      const familyEn = foundFamily ? foundFamily[1] : "Haute Parfumerie";
+
+      const longFa = p.longevity >= 94 ? "بسیار بالا" : "بالا";
+      const longEn = p.longevity >= 94 ? "Very Long" : "Long Lasting";
+      const sillFa = p.sillage >= 91 ? "بسیار بالا" : "بالا";
+      const sillEn = p.sillage >= 91 ? "Very High" : "Strong Sillage";
+
+      const isCold = p.season && (p.season.includes("پاییز") || p.season.includes("زمستان")) && !p.season.includes("چهار");
+      const occFa = isCold ? "شب و مجالس خاص" : "روزانه و مجالس رسمی";
+      const occEn = isCold ? "Night & Special Occasions" : "Daily & Formal Wear";
+
+      const seasonEn = p.season && p.season.includes("چهار")
+        ? "All Seasons"
+        : (p.season && p.season.includes("تابستان") ? "Spring & Summer" : "Autumn & Winter");
+
+      return { genderFa, genderEn, conc, temperEn, familyEn, longFa, longEn, sillFa, sillEn, occFa, occEn, seasonEn };
+    }
+
+    function selectVolume(idx) {
+      selectedVolIdx = idx;
+      document.querySelectorAll(".pdp-vol-pill").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+      });
+      const vol = activeProduct.volumes[idx] || activeProduct.volumes[0];
+      const livePrice = Math.round(activeProduct.price * vol.multiplier);
+      const liveOld = activeProduct.oldPrice ? Math.round(activeProduct.oldPrice * vol.multiplier) : 0;
+
+      const priceEl = document.getElementById("pdp-live-price");
+      if (priceEl) priceEl.textContent = formatPrice(livePrice);
+
+      const oldEl = document.getElementById("pdp-old-price");
+      if (oldEl) {
+        if (liveOld > livePrice) {
+          oldEl.textContent = formatPrice(liveOld);
+          oldEl.style.display = "block";
+        } else {
+          oldEl.style.display = "none";
+        }
+      }
+    }
+
+    function updateQty(delta) {
+      selectedQty = Math.max(1, Math.min(10, selectedQty + delta));
+      const qtyEl = document.getElementById("pdp-qty-value");
+      if (qtyEl) qtyEl.textContent = selectedQty;
+    }
+
+    function syncPdpWishlistButton() {
+      if (!activeProduct) return;
+      const isWished = Store.getWishlist().includes(activeProduct.id);
+      const btn = document.getElementById("pdp-wishlist-btn");
+      if (btn) {
+        btn.classList.toggle("active", isWished);
+        btn.innerHTML = isWished
+          ? `<span class="heart-ico">♥</span><span>در علاقه‌مندی‌ها</span>`
+          : `<span class="heart-ico">♡</span><span>افزودن به علاقه‌مندی</span>`;
+      }
+    }
+
+    function togglePdpWishlist() {
+      Store.toggleWishlist(activeProduct.id);
+      syncPdpWishlistButton();
+    }
+
+    // افکت تعاملی سه‌بعدی (3D Tilt + Depth) و اتصال کلیک برای باز شدن تصویر بزرگ
+    function init3DShowcaseInteraction() {
+      const stage = document.getElementById("pdp-3d-stage");
+      const tiltLayer = document.getElementById("pdp-3d-tilt-layer");
+      const mainImg = document.getElementById("pdp-main-transparent-img");
+      const zoomHintBtn = document.getElementById("pdp-stage-zoom-btn");
+      if (!stage || !tiltLayer || !mainImg) return;
+
+      const openCurrentProductZoom = () => {
+        const currentSrc = mainImg.currentSrc || mainImg.getAttribute("src") || activeProduct.image;
+        openImageLightbox(currentSrc, activeProduct.nameFa, activeProduct.nameEn);
+      };
+
+      mainImg.addEventListener("click", openCurrentProductZoom);
+      if (zoomHintBtn) {
+        zoomHintBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openCurrentProductZoom();
+        });
+      }
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+      if (prefersReducedMotion || isTouchDevice) return;
+
+      const maxRotate = 5.5;
+
+      stage.addEventListener("mousemove", (e) => {
+        const rect = stage.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = relX * (maxRotate * 2);
+        const rotateX = -relY * (maxRotate * 2);
+        tiltLayer.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`;
+      });
+
+      stage.addEventListener("mouseleave", () => {
+        tiltLayer.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
+      });
+    }
+
+    function buildNoteArtworkSvg(layerType) {
+      if (layerType === "top") {
+        return `
+          <svg viewBox="0 0 180 150" class="pdp-note-art-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="topGlow" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#E9CB88" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#080809" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="almondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D79A56"/>
+                <stop offset="55%" stop-color="#9A5D25"/>
+                <stop offset="100%" stop-color="#4A270C"/>
+              </linearGradient>
+              <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3E5C3A"/>
+                <stop offset="100%" stop-color="#172416"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="90" cy="82" rx="76" ry="54" fill="url(#topGlow)"/>
+            <ellipse cx="90" cy="134" rx="68" ry="8" fill="rgba(214,181,108,0.14)"/>
+            <path d="M52 72 C24 52, 20 34, 48 36 C64 38, 70 56, 52 72 Z" fill="url(#leafGrad)" stroke="#5E8058" stroke-width="0.7"/>
+            <path d="M126 70 C154 50, 158 32, 130 35 C114 37, 108 55, 126 70 Z" fill="url(#leafGrad)" stroke="#5E8058" stroke-width="0.7"/>
+            <g transform="translate(90,52)">
+              <ellipse cx="0" cy="-18" rx="9" ry="16" fill="#F6F1E7" stroke="#D6B56C" stroke-width="0.6"/>
+              <ellipse cx="17" cy="-5" rx="16" ry="9" transform="rotate(18 17 -5)" fill="#EFE7D8" stroke="#D6B56C" stroke-width="0.6"/>
+              <ellipse cx="-17" cy="-5" rx="16" ry="9" transform="rotate(-18 -17 -5)" fill="#F7F3EB" stroke="#D6B56C" stroke-width="0.6"/>
+              <ellipse cx="11" cy="14" rx="10" ry="15" transform="rotate(32 11 14)" fill="#E7DEC8" stroke="#D6B56C" stroke-width="0.6"/>
+              <ellipse cx="-11" cy="14" rx="10" ry="15" transform="rotate(-32 -11 14)" fill="#EFE7D8" stroke="#D6B56C" stroke-width="0.6"/>
+              <circle cx="0" cy="0" r="5.5" fill="#D6B56C"/>
+              <circle cx="0" cy="0" r="2.5" fill="#FFF7DC"/>
+            </g>
+            <ellipse cx="64" cy="108" rx="19" ry="11" transform="rotate(-18 64 108)" fill="url(#almondGrad)" stroke="#E9CB88" stroke-width="0.6"/>
+            <ellipse cx="114" cy="106" rx="19" ry="11" transform="rotate(20 114 106)" fill="url(#almondGrad)" stroke="#E9CB88" stroke-width="0.6"/>
+            <ellipse cx="89" cy="118" rx="21" ry="11.5" fill="url(#almondGrad)" stroke="#E9CB88" stroke-width="0.8"/>
+          </svg>
+        `;
+      }
+      if (layerType === "heart") {
+        return `
+          <svg viewBox="0 0 180 150" class="pdp-note-art-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="heartGlow" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#D6B56C" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#080809" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="tobaccoLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A4682C"/>
+                <stop offset="100%" stop-color="#4A290D"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="90" cy="84" rx="76" ry="54" fill="url(#heartGlow)"/>
+            <ellipse cx="90" cy="134" rx="68" ry="8" fill="rgba(214,181,108,0.14)"/>
+            <path d="M98 92 C128 68, 156 76, 154 98 C152 116, 122 122, 98 106 Z" fill="url(#tobaccoLeaf)" stroke="#D6B56C" stroke-width="0.7"/>
+            <rect x="44" y="106" width="92" height="5.5" rx="2.7" transform="rotate(-11 44 106)" fill="#24160E" stroke="#8C6D3F" stroke-width="0.6"/>
+            <rect x="52" y="116" width="88" height="5.5" rx="2.7" transform="rotate(7 52 116)" fill="#1A0F09" stroke="#8C6D3F" stroke-width="0.6"/>
+            <g transform="translate(76,66)">
+              <ellipse cx="0" cy="-24" rx="10" ry="20" fill="#F8F3E8" stroke="#D6B56C" stroke-width="0.7"/>
+              <ellipse cx="22" cy="-6" rx="20" ry="10" transform="rotate(12 22 -6)" fill="#EFE6D5" stroke="#D6B56C" stroke-width="0.7"/>
+              <ellipse cx="-22" cy="-6" rx="20" ry="10" transform="rotate(-12 -22 -6)" fill="#F5EFE2" stroke="#D6B56C" stroke-width="0.7"/>
+              <ellipse cx="14" cy="18" rx="11" ry="19" transform="rotate(28 14 18)" fill="#E6DBC4" stroke="#D6B56C" stroke-width="0.7"/>
+              <ellipse cx="-14" cy="18" rx="11" ry="19" transform="rotate(-28 -14 18)" fill="#EFE6D5" stroke="#D6B56C" stroke-width="0.7"/>
+              <circle cx="0" cy="0" r="7" fill="#D6B56C"/>
+              <circle cx="0" cy="0" r="3" fill="#FFF9E6"/>
+            </g>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 180 150" class="pdp-note-art-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="baseGlow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#D98A2B" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#080809" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="amberCrystal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD479"/>
+              <stop offset="45%" stop-color="#C96A18"/>
+              <stop offset="100%" stop-color="#5B2406"/>
+            </linearGradient>
+            <linearGradient id="sandalWood" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#754A29"/>
+              <stop offset="100%" stop-color="#2E1A0D"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="90" cy="84" rx="76" ry="54" fill="url(#baseGlow)"/>
+          <ellipse cx="90" cy="134" rx="68" ry="8" fill="rgba(214,181,108,0.14)"/>
+          <rect x="82" y="42" width="16" height="72" rx="4" transform="rotate(28 82 42)" fill="url(#sandalWood)" stroke="#A87A51" stroke-width="0.7"/>
+          <rect x="104" y="54" width="14" height="64" rx="4" transform="rotate(36 104 54)" fill="url(#sandalWood)" stroke="#A87A51" stroke-width="0.6"/>
+          <polygon points="68,36 96,46 102,78 82,98 54,88 48,58" fill="url(#amberCrystal)" stroke="#FFE09E" stroke-width="0.9"/>
+          <polyline points="68,36 76,66 102,78" fill="none" stroke="rgba(255,244,214,0.45)" stroke-width="0.8"/>
+          <ellipse cx="64" cy="112" rx="16" ry="9" transform="rotate(-14 64 112)" fill="#241914" stroke="#6E5A4F" stroke-width="0.7"/>
+          <ellipse cx="96" cy="117" rx="17" ry="9.5" transform="rotate(10 96 117)" fill="#1B120E" stroke="#6E5A4F" stroke-width="0.7"/>
+          <ellipse cx="124" cy="111" rx="15" ry="8.5" transform="rotate(-22 124 111)" fill="#291C16" stroke="#6E5A4F" stroke-width="0.7"/>
+        </svg>
+      `;
+    }
+
+    function openReviewModal() {
+      const user = Store.getUser();
+      const nameInp = document.getElementById("pdp-rev-name");
+      if (user && nameInp && !nameInp.value) {
+        nameInp.value = user.name || "";
+      }
+      document.getElementById("cart-backdrop")?.classList.add("open");
+      document.getElementById("pdp-review-modal")?.classList.add("open");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("cart-backdrop")?.classList.remove("open");
+      document.getElementById("pdp-review-modal")?.classList.remove("open");
+    }
+
+    function getAllProductReviews(product) {
+      const stored = Persistence.get("mrtech_reviews_" + product.id, []);
+      const defaults = [
+        {
+          user: "علی رضایی",
+          rating: 5,
+          text: "رایحه‌ای فوق‌العاده جذاب و لوکس. پیشنهاد می‌کنم."
+        },
+        {
+          user: "سارا محمدی",
+          rating: 5,
+          text: "بسیار خاص و ماندگار. یکی از بهترین عطرهایی بود که تا حالا استفاده کردم."
+        },
+        {
+          user: "امیرحسین کریمی",
+          rating: 5,
+          text: "بچ‌کد روی جعبه و شیشه کاملاً اورجینال بود و بسته‌بندی mr.teechnology واقعاً در سطح بوتیک‌های اروپایی است."
+        }
+      ];
+      return [...stored, ...defaults];
+    }
+
+    function shiftReviews(delta) {
+      const list = getAllProductReviews(activeProduct);
+      if (list.length <= 2) return;
+      reviewSlideOffset = (reviewSlideOffset + delta + list.length) % list.length;
+      renderReviewsSection();
+    }
+
+    function submitPdpReview(e) {
+      e.preventDefault();
+      const name = document.getElementById("pdp-rev-name").value.trim();
+      const rating = Math.max(1, Math.min(5, Number(document.getElementById("pdp-rev-rating").value) || 5));
+      const text = document.getElementById("pdp-rev-text").value.trim();
+      if (name.length < 2 || text.length < 5) { showToast("لطفاً نام و متن دیدگاه را به‌طور کامل وارد کنید."); return; }
+      const key = "mrtech_reviews_" + activeProduct.id;
+      const stored = Persistence.get(key, []);
+      stored.unshift({ user: name, rating, text });
+      Persistence.set(key, stored);
+      reviewSlideOffset = 0;
+      closeReviewModal();
+      e.target.reset();
+      showToast("دیدگاه ارزشمند شما با موفقیت ثبت شد.");
+      renderReviewsSection();
+    }
+
+    function renderReviewsSection() {
+      const allReviews = getAllProductReviews(activeProduct);
+      const totalCount = activeProduct.reviewsCount + Persistence.get("mrtech_reviews_" + activeProduct.id, []).length;
+      const ratingVal = Number(activeProduct.rating || 4.9).toFixed(1);
+
+      const visibleCards = [];
+      for (let i = 0; i < Math.min(2, allReviews.length); i++) {
+        visibleCards.push(allReviews[(reviewSlideOffset + i) % allReviews.length]);
+      }
+
+      const distRows = [
+        { star: 5, pct: 85 },
+        { star: 4, pct: 10 },
+        { star: 3, pct: 3 },
+        { star: 2, pct: 1 },
+        { star: 1, pct: 1 }
+      ];
+
+      document.getElementById("pdp-reviews-mount").innerHTML = `
+        <div class="pdp-reviews-shell">
+          <button type="button" class="pdp-carousel-arrow arrow-right" onclick="shiftReviews(-1)" aria-label="نظر قبلی">›</button>
+
+          <div class="pdp-reviews-grid">
+            <div class="pdp-rating-summary-card">
+              <div class="pdp-big-rating">${ratingVal}</div>
+              <div class="pdp-stars-row">★★★★★</div>
+              <div class="pdp-out-of">از ۵</div>
+              <div class="pdp-total-rev-note">(${totalCount} نظر ثبت‌شده)</div>
+              <button type="button" class="pdp-write-rev-btn" onclick="openReviewModal()">+ ثبت دیدگاه جدید</button>
+            </div>
+
+            <div class="pdp-rating-bars-box">
+              ${distRows.map(r => `
+                <div class="pdp-bar-row">
+                  <span class="pdp-bar-star">${r.star} ★</span>
+                  <div class="pdp-bar-track">
+                    <div class="pdp-bar-fill" style="width:${r.pct}%;"></div>
+                  </div>
+                  <span class="pdp-bar-pct">${r.pct}%</span>
+                </div>
+              `).join("")}
+            </div>
+
+            ${visibleCards.map(rev => {
+              const safeUser = escapeHtml(rev.user || "کاربر");
+              const safeText = escapeHtml(rev.text || "");
+              const initial = (rev.user || "ک").trim().charAt(0);
+              return `
+                <article class="pdp-review-card">
+                  <div class="pdp-review-card-top">
+                    <div class="pdp-review-avatar" aria-hidden="true">
+                      <span>${escapeHtml(initial)}</span>
+                    </div>
+                    <div class="pdp-review-body">
+                      <div class="pdp-review-stars">${"★".repeat(rev.rating || 5)}</div>
+                      <p class="pdp-review-text">${safeText}</p>
+                    </div>
+                  </div>
+                  <div class="pdp-review-author">- ${safeUser}</div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+
+          <button type="button" class="pdp-carousel-arrow arrow-left" onclick="shiftReviews(1)" aria-label="نظر بعدی">‹</button>
+        </div>
+      `;
+    }
+
+    function renderRelatedCards(currentProd) {
+      let related = PRODUCTS_DATA.filter(p =>
+        p.id !== currentProd.id &&
+        (p.category === currentProd.category ||
+         (Array.isArray(p.categories) && Array.isArray(currentProd.categories) &&
+          p.categories.some(c => currentProd.categories.includes(c))))
+      );
+      if (related.length < 4) {
+        const extras = PRODUCTS_DATA.filter(p => p.id !== currentProd.id && !related.some(r => r.id === p.id));
+        related = [...related, ...extras];
+      }
+      related = related.slice(0, 4);
+
+      document.getElementById("pdp-related-mount").innerHTML = related.map(p => `
+        <article class="pdp-rel-card">
+          <a href="product.html?id=${p.id}" class="pdp-rel-img-stage">
+            <img src="${p.image}" alt="${escapeHtml(p.nameFa)}" loading="lazy" data-fallback="${p.fallbackImage || p.image}">
+          </a>
+          <div class="pdp-rel-info">
+            <span class="pdp-rel-brand en-brand">${escapeHtml(p.brand)}</span>
+            <a href="product.html?id=${p.id}" class="pdp-rel-title">${escapeHtml(p.nameFa)}</a>
+            <div class="pdp-rel-en en-serif">${escapeHtml(p.nameEn)}</div>
+            <div class="pdp-rel-diamond">◆</div>
+            <div class="pdp-rel-rating">
+              <span class="star-gold">★</span>
+              <strong>${Number(p.rating).toFixed(1)}</strong>
+              <span class="rev-cnt">(${p.reviewsCount})</span>
+            </div>
+            <div class="pdp-rel-price">${formatPrice(p.price)}</div>
+            <button type="button" class="pdp-rel-cart-btn" onclick="Store.addToCart(${p.id}, 0, 1)">
+              افزودن به سبد خرید
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("#pdp-related-mount img[data-fallback]").forEach(imgEl => {
+        imgEl.addEventListener("error", function handleErr() {
+          this.removeEventListener("error", handleErr);
+          if (this.dataset.fallback) this.src = this.dataset.fallback;
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get("id")) || 1;
+      activeProduct = PRODUCTS_DATA.find(p => p.id === id) || PRODUCTS_DATA[0];
+
+      document.title = `${activeProduct.nameFa} | mr.teechnology`;
+
+      const brandCrumb = document.getElementById("prod-brand-crumb");
+      if (brandCrumb) {
+        brandCrumb.textContent = activeProduct.brandFa || activeProduct.brand;
+        brandCrumb.href = `shop.html?brand=${encodeURIComponent(activeProduct.brand)}`;
+      }
+
+      const isWished = Store.getWishlist().includes(activeProduct.id);
+      const meta = getProductEnglishMeta(activeProduct);
+      const initialVol = activeProduct.volumes[0] || { size: "۵۰ میل", multiplier: 1 };
+      const initialPrice = Math.round(activeProduct.price * initialVol.multiplier);
+      const initialOld = activeProduct.oldPrice ? Math.round(activeProduct.oldPrice * initialVol.multiplier) : 0;
+
+      // بخش معرفی محصول: نمایش طبیعی و سه‌بعدی با لبه‌های نرم، بدون کادر مربعی و با قابلیت بزرگ‌نمایی
+      document.getElementById("pdp-hero-mount").innerHTML = `
+        <div class="pdp-hero-grid">
+          <!-- ستون راست: نمایشگر سه‌بعدی با لبه‌های نرم و امکان بزرگ‌نمایی تمام‌صفحه -->
+          <div class="pdp-showcase-col">
+            <div id="pdp-3d-stage" class="pdp-transparent-stage">
+              <div class="pdp-ambient-gold-glow" aria-hidden="true"></div>
+              <div id="pdp-3d-tilt-layer" class="pdp-3d-tilt-layer">
+                <div class="pdp-float-wrapper">
+                  <img
+                    id="pdp-main-transparent-img"
+                    class="pdp-main-transparent-img"
+                    src="${activeProduct.image}"
+                    alt="${escapeHtml(activeProduct.nameFa)}"
+                    title="برای مشاهده در اندازه بزرگ کلیک کنید"
+                  >
+                </div>
+              </div>
+              <button type="button" id="pdp-stage-zoom-btn" class="pdp-stage-zoom-btn" title="بزرگ‌نمایی تصویر محصول">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span>بزرگ‌نمایی</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ستون چپ: اطلاعات و کنترل‌های خرید -->
+          <div class="pdp-info-col">
+            <div class="pdp-brand-eyebrow">
+              <span class="pdp-eyebrow-line"></span>
+              <a href="shop.html?brand=${encodeURIComponent(activeProduct.brand)}" class="en-brand">${escapeHtml(activeProduct.brand.toUpperCase())}</a>
+              <span class="pdp-eyebrow-line"></span>
+            </div>
+
+            <h1 class="pdp-title-fa">${escapeHtml(activeProduct.nameFa)}</h1>
+            <div class="pdp-title-en en-serif">${escapeHtml(activeProduct.nameEn)}</div>
+
+            <div class="pdp-rating-inline">
+              <span class="pdp-rating-num">${Number(activeProduct.rating).toFixed(1)}</span>
+              <span class="pdp-rating-stars">★★★★★</span>
+              <span class="pdp-rating-count">(${activeProduct.reviewsCount} نظر)</span>
+            </div>
+
+            <p class="pdp-short-desc">${escapeHtml(activeProduct.shortDesc)}</p>
+
+            <div class="pdp-ornament-divider" aria-hidden="true">
+              <span></span>
+              <i>◇</i>
+              <span></span>
+            </div>
+
+            <div class="pdp-conc-label">غلظت عطر: <strong>${escapeHtml(meta.conc.fa)}</strong></div>
+
+            <div class="pdp-volume-row" role="group" aria-label="انتخاب حجم">
+              ${activeProduct.volumes.map((v, idx) => `
+                <button type="button" class="pdp-vol-pill ${idx === 0 ? "active" : ""}" onclick="selectVolume(${idx})">
+                  ${formatVolumeLabel(v.size)}
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="pdp-price-stock-row">
+              <div class="pdp-price-block">
+                <div id="pdp-live-price" class="pdp-live-price">${formatPrice(initialPrice)}</div>
+                <div id="pdp-old-price" class="pdp-old-price" style="${initialOld > initialPrice ? "" : "display:none;"}">
+                  ${initialOld > initialPrice ? formatPrice(initialOld) : ""}
+                </div>
+              </div>
+              <div class="pdp-stock-status">
+                <span>موجود در انبار</span>
+                <span class="stock-check">✓</span>
+              </div>
+            </div>
+
+            <div class="pdp-actions-bar">
+              <div class="pdp-qty-box" aria-label="تعداد محصول">
+                <button type="button" onclick="updateQty(1)" aria-label="افزایش تعداد">+</button>
+                <span id="pdp-qty-value">1</span>
+                <button type="button" onclick="updateQty(-1)" aria-label="کاهش تعداد">-</button>
+              </div>
+
+              <button type="button" class="pdp-add-cart-btn" onclick="Store.addToCart(${activeProduct.id}, selectedVolIdx, selectedQty)">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span>افزودن به سبد خرید</span>
+              </button>
+
+              <button type="button" id="pdp-wishlist-btn" class="pdp-wish-btn ${isWished ? "active" : ""}" onclick="togglePdpWishlist()">
+                <span class="heart-ico">${isWished ? "♥" : "♡"}</span>
+                <span>${isWished ? "در علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // اتصال ایمن fallback برای تصویر اصلی بدون شکستن نام‌های دارای آپاستروف
+      const mainImgEl = document.getElementById("pdp-main-transparent-img");
+      if (mainImgEl && activeProduct.fallbackImage) {
+        mainImgEl.addEventListener("error", function onMainErr() {
+          this.removeEventListener("error", onMainErr);
+          this.src = activeProduct.fallbackImage;
+        });
+      }
+
+      init3DShowcaseInteraction();
+
+      // رندر هرم بویایی
+      const notesConfig = [
+        { key: "top", en: "TOP NOTES", fa: "نت‌های آغازین", items: activeProduct.notes?.top || [] },
+        { key: "heart", en: "HEART NOTES", fa: "نت‌های میانی", items: activeProduct.notes?.heart || [] },
+        { key: "base", en: "BASE NOTES", fa: "نت‌های پایه", items: activeProduct.notes?.base || [] }
+      ];
+
+      document.getElementById("pdp-notes-mount").innerHTML = notesConfig.map(n => `
+        <div class="pdp-note-col">
+          <div class="pdp-note-art-wrap">
+            ${buildNoteArtworkSvg(n.key)}
+          </div>
+          <div class="pdp-note-copy">
+            <span class="pdp-note-en en-brand">${n.en}</span>
+            <h3 class="pdp-note-fa">${n.fa}</h3>
+            <p class="pdp-note-ingredients">${escapeHtml(n.items.join(" ، "))}</p>
+            <span class="pdp-note-sub en-serif">${escapeHtml(activeProduct.family)}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // رندر ۸ کارت مشخصات عطر
+      const characteristics = [
+        {
+          fa: "جنسیت", val: meta.genderFa, en: meta.genderEn,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="14" r="4.5"/><path d="M9 18.5V22M7 20.5h4"/><circle cx="15.5" cy="8.5" r="4"/><path d="M18.3 5.7L21.5 2.5M17.5 2.5h4v4"/></svg>`
+        },
+        {
+          fa: "غلظت", val: meta.conc.fa, en: meta.conc.en,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.5C12 2.5 6 9.5 6 14.5a6 6 0 0 0 12 0c0-5-6-12-6-12z"/></svg>`
+        },
+        {
+          fa: "خانواده بویایی", val: activeProduct.family, en: meta.familyEn,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.4"/><path d="M12 3.5a2.8 2.8 0 0 1 2.5 4.2A2.8 2.8 0 0 1 19 10.5a2.8 2.8 0 0 1-2.5 4.3A2.8 2.8 0 0 1 12 19a2.8 2.8 0 0 1-4.5-4.2A2.8 2.8 0 0 1 5 10.5a2.8 2.8 0 0 1 4.5-2.8A2.8 2.8 0 0 1 12 3.5z"/></svg>`
+        },
+        {
+          fa: "رایحه", val: activeProduct.temper, en: meta.temperEn,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9c3-2 5 2 8 0s5 2 8 0M4 13c3-2 5 2 8 0s5 2 8 0M4 17c3-2 5 2 8 0s5 2 8 0"/></svg>`
+        },
+        {
+          fa: "ماندگاری", val: meta.longFa, en: meta.longEn,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10M7 21h10M8 3v4l4 5 4-5V3M8 21v-4l4-5 4 5v4"/></svg>`
+        },
+        {
+          fa: "پخش بو", val: meta.sillFa, en: meta.sillEn,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 19c-2-3 2-5 0-8s2-5 0-8M12 20c-2-3 2-5 0-8s2-5 0-8M16 19c-2-3 2-5 0-8s2-5 0-8"/></svg>`
+        },
+        {
+          fa: "مناسب برای", val: meta.occFa, en: meta.occEn,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg>`
+        },
+        {
+          fa: "فصل‌های مناسب", val: activeProduct.season, en: meta.seasonEn,
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 4C11 4 5 10 5 18c8 0 14-6 14-14z"/><path d="M5 19l8-8"/></svg>`
+        }
+      ];
+
+      document.getElementById("pdp-chars-mount").innerHTML = characteristics.map(c => `
+        <div class="pdp-char-card">
+          <div class="pdp-char-icon">${c.svg}</div>
+          <div class="pdp-char-fa">${c.fa}</div>
+          <div class="pdp-char-val">${escapeHtml(c.val)}</div>
+          <div class="pdp-char-en en-serif">${escapeHtml(c.en)}</div>
+        </div>
+      `).join("");
+
+      // رندر داستان عطر
+      const storyVisual = activeProduct.storyImage || activeProduct.image;
+      document.getElementById("pdp-story-mount").innerHTML = `
+        <div class="pdp-story-content">
+          <h2 class="pdp-story-title">داستان عطر</h2>
+          <span class="pdp-story-en en-brand">THE FRAGRANCE STORY</span>
+          <p class="pdp-story-desc">${escapeHtml(activeProduct.fullDesc)}</p>
+        </div>
+        <div class="pdp-story-media">
+          <img id="pdp-story-img" src="${storyVisual}" alt="${escapeHtml(activeProduct.nameFa)} - داستان عطر">
+        </div>
+      `;
+
+      const storyImgEl = document.getElementById("pdp-story-img");
+      if (storyImgEl && activeProduct.fallbackImage) {
+        storyImgEl.addEventListener("error", function onStoryErr() {
+          this.removeEventListener("error", onStoryErr);
+          this.src = activeProduct.fallbackImage;
+        });
+      }
+
+      renderReviewsSection();
+      renderRelatedCards(activeProduct);
+    });
+  </script>
+</body>
+</html>
