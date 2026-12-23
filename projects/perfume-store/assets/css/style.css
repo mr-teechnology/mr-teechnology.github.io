@@ -2709,3 +2709,204 @@ img {
     font-size: 0.88rem;
   }
 }
+
+
+/* ==========================================================================
+   MR.TEECHNOLOGY MOBILE QA FIXES (Loaded last in style.css — Desktop Untouched)
+   - Fix duplicate @media (max-width: 1180px) 3-col override on mobile
+   - 2 clean columns on <=768px, 1 full column on <=480px with zero overflow
+   - Fix badge/wishlist/bottle overlap & clipped golden add-to-cart button
+   - Fix 1920x600 hero banner left clipping & arrow overlapping bottle
+   - Normalize yellow notification badges on header icons
+   ========================================================================== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: clip;
+  }
+
+  /* Normalize header icon notification badges */
+  .icon-btn,
+  .header-icon-btn,
+  .header-actions a,
+  .header-actions button {
+    position: relative;
+  }
+
+  .icon-badge,
+  .badge-count,
+  .cart-badge,
+  .wishlist-badge,
+  .nav-badge {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    font-size: 0.68rem !important;
+    line-height: 18px !important;
+    padding: 0 3px !important;
+    top: -4px !important;
+    right: -4px !important;
+    left: auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hero 1920x600 banner: zero left-side text/button clipping */
+  .hero-slides-viewport {
+    aspect-ratio: 1920 / 600 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #050507;
+  }
+
+  .hero-slide-item {
+    height: 100% !important;
+  }
+
+  .hero-slide-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    animation: none !important;
+  }
+
+  .hero-side-arrow {
+    top: auto !important;
+    bottom: 6px !important;
+    transform: none !important;
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.85rem !important;
+    background: rgba(8, 8, 10, 0.78) !important;
+    z-index: 6;
+  }
+
+  /* Critical fix: Override earlier duplicate 3-col rule on mobile */
+  .products-grid,
+  .products-grid.four-cols {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .product-card {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-badges {
+    top: 8px !important;
+    right: 8px !important;
+    left: 44px !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    z-index: 4;
+  }
+
+  .badge-tag {
+    font-size: 0.66rem !important;
+    padding: 2px 6px !important;
+    white-space: nowrap;
+  }
+
+  .wishlist-card-btn {
+    top: 8px !important;
+    left: 8px !important;
+    right: auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    z-index: 5;
+  }
+
+  .card-zoom-btn {
+    top: 44px !important;
+    left: 8px !important;
+    right: auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    z-index: 5;
+  }
+
+  .product-img-box {
+    padding-top: 38px !important;
+    height: 185px !important;
+  }
+
+  .product-img-box img {
+    max-height: 135px !important;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .product-body {
+    padding: 12px !important;
+    min-width: 0;
+  }
+
+  .product-title {
+    font-size: 0.92rem !important;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-en-sub {
+    font-size: 0.76rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .product-rating,
+  .card-rating-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.76rem !important;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .product-card-footer,
+  .product-price-row,
+  .card-bottom-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .btn-add-cart,
+  .card-cart-btn,
+  .product-card .add-cart-icon-btn {
+    flex-shrink: 0 !important;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid,
+  .products-grid.four-cols {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .product-img-box {
+    height: 210px !important;
+  }
+
+  .product-img-box img {
+    max-height: 160px !important;
+  }
+}

@@ -8,9 +8,9 @@
    * relative paths inside ./projects/ serve as an immediate local fallback.
    */
   const WEB_PROJECT_URLS = {
-    cosmetics: "COSMETICS_LIVE_URL",
-    technology: "TECHNOLOGY_LIVE_URL",
-    perfume: "PERFUME_LIVE_URL"
+    cosmetics: "projects/cosmetics-store/index.html",
+    technology: "projects/technology-store/index.html",
+    perfume: "projects/perfume-store/index.html"
   };
 
   const LOCAL_PROJECT_FALLBACKS = {
@@ -20,7 +20,7 @@
   };
 
   // Replace with your actual GitHub profile URL (e.g. "https://github.com/<your-username>")
-  const GITHUB_PROFILE_URL = "GITHUB_PROFILE_URL";
+  const GITHUB_PROFILE_URL = "https://github.com/mr-teechnology";
 
   function resolveLiveProjectUrl(key) {
     const configured = WEB_PROJECT_URLS[key];
@@ -86,13 +86,13 @@
       webCatLabel: "E-Commerce / Front-End Development",
       webStatusLabel: "Completed Front-End Demo",
       w1Title: "mr.teechnology — Beauty & Cosmetics Store",
-      w1Short: "A modern cosmetics e-commerce website featuring product collections, category navigation, interactive shopping cart, user account interfaces, and a responsive shopping experience.",
+      w1Short: "A static Front-End cosmetics e-commerce demo (HTML/CSS/JS + LocalStorage; no backend or live payment gateway) featuring product collections, category navigation, interactive cart, and demo account views.",
       w1AriaLive: "Visit mr.teechnology Beauty and Cosmetics Store live website",
       w2Title: "mr.teechnology — Computer & Gaming Store",
-      w2Short: "A modern technology and gaming e-commerce interface featuring computer hardware, gaming accessories, product categories, product details, shopping cart, and interactive user account functionality.",
+      w2Short: "A static Front-End technology and gaming e-commerce demo (HTML/CSS/JS + LocalStorage; no backend or live payment gateway) featuring hardware catalogs, filtering, product details, and interactive cart.",
       w2AriaLive: "Visit mr.teechnology Computer and Gaming Store live website",
       w3Title: "mr.teechnology — Luxury Perfume Store",
-      w3Short: "A luxury fragrance e-commerce website featuring premium perfume collections, interactive fragrance pyramids, product filtering, detailed product pages, and an elegant shopping experience.",
+      w3Short: "A static Front-End luxury fragrance e-commerce demo (HTML/CSS/JS + LocalStorage; no backend or live payment gateway) featuring perfume collections, interactive fragrance pyramids, and filtering.",
       w3AriaLive: "Visit mr.teechnology Luxury Perfume Store live website",
       btnVisitLive: "Visit Live Website",
       btnViewDetails: "View Details",
@@ -188,11 +188,14 @@
       cntLinkedinLabel: "LinkedIn Profile",
       cntTgLabel: "Telegram",
       cntInstaLabel: "Instagram",
+      cntGithubLabel: "GitHub",
+      chatNamePlaceholder: "Your full name...",
+      chatPhonePlaceholder: "Phone number (e.g. 09123456789)",
       footerCopy: "© 2026 Ariya Alizadeh — Software Engineering, Electronics & IoT Portfolio. All rights reserved.",
       backTop: "Back to Top ↑",
       chatName: "Ariya Alizadeh",
       chatDesk: "Direct Desk • Online",
-      chatWelcome: "Hello! 👋 Welcome to my portfolio. Send a direct message regarding IoT & Raspberry Pi projects, Python tutoring, electronic circuit repair, or software collaboration.",
+      chatWelcome: "Hello! 👋 Enter your name and phone number, choose one of the 4 topics below, and send your message directly to Ariya.",
       chatNow: "Now",
       chip1: "🌱 IoT & Smart Greenhouse Project",
       chip2: "🐍 Python Programming Instruction",
@@ -255,13 +258,13 @@
       webCatLabel: "فروشگاه اینترنتی / توسعه فرانت‌اند",
       webStatusLabel: "دموی فرانت‌اند تکمیل‌شده",
       w1Title: "mr.teechnology — فروشگاه محصولات آرایشی و زیبایی",
-      w1Short: "طراحی و توسعه فروشگاه اینترنتی محصولات آرایشی با دسته‌بندی محصولات، صفحات اختصاصی کالا، سبد خرید تعاملی و رابط کاربری واکنش‌گرا.",
+      w1Short: "دموی استاتیک Front-End فروشگاه لوازم آرایشی (HTML/CSS/JS و LocalStorage؛ بدون بک‌اند و درگاه پرداخت واقعی) شامل دسته‌بندی محصولات، سبد خرید تعاملی و صفحات کاربری آزمایشی.",
       w1AriaLive: "مشاهده وب‌سایت فروشگاه محصولات آرایشی mr.teechnology",
       w2Title: "mr.teechnology — فروشگاه تجهیزات کامپیوتری و گیمینگ",
-      w2Short: "طراحی و توسعه فروشگاه اینترنتی تجهیزات کامپیوتری و گیمینگ با دسته‌بندی محصولات، صفحات جزئیات کالا، جست‌وجو و فیلتر محصولات و سبد خرید تعاملی.",
+      w2Short: "دموی استاتیک Front-End فروشگاه تجهیزات دیجیتال و گیمینگ (HTML/CSS/JS و LocalStorage؛ بدون بک‌اند و درگاه پرداخت واقعی) شامل فیلتر محصولات، جزئیات کالا و سبد خرید آزمایشی.",
       w2AriaLive: "مشاهده وب‌سایت فروشگاه تجهیزات کامپیوتری و گیمینگ mr.teechnology",
       w3Title: "mr.teechnology — فروشگاه عطر و ادکلن لوکس",
-      w3Short: "طراحی و توسعه فروشگاه اینترنتی عطر و ادکلن لوکس با رابط کاربری اختصاصی، هرم بویایی تعاملی، فیلتر محصولات و صفحات جزئیات عطر.",
+      w3Short: "دموی استاتیک Front-End فروشگاه عطر و ادکلن لوکس (HTML/CSS/JS و LocalStorage؛ بدون بک‌اند و درگاه پرداخت واقعی) شامل هرم بویایی تعاملی، فیلتر محصولات و صفحات جزئیات عطر.",
       w3AriaLive: "مشاهده وب‌سایت فروشگاه عطر و ادکلن لوکس mr.teechnology",
       btnVisitLive: "مشاهده وب‌سایت",
       btnViewDetails: "مشاهده جزئیات",
@@ -357,11 +360,14 @@
       cntLinkedinLabel: "پروفایل لینکدین",
       cntTgLabel: "تلگرام",
       cntInstaLabel: "اینستاگرام",
+      cntGithubLabel: "گیت‌هاب",
+      chatNamePlaceholder: "نام و نام خانوادگی شما...",
+      chatPhonePlaceholder: "شماره تماس (مثلاً 09123456789)",
       footerCopy: "© ۲۰۲۶ آریا علیزاده — پورتفولیو مهندسی نرم‌افزار، الکترونیک و اینترنت اشیا. تمامی حقوق محفوظ است.",
       backTop: "بازگشت به بالا ↑",
       chatName: "آریا علیزاده",
       chatDesk: "پاسخگوی مستقیم • آنلاین",
-      chatWelcome: "سلام! 👋 به وب‌سایت من خوش آمدید. برای مشاوره پروژه‌های IoT و رزبری پای، کلاس‌های پایتون یا تعمیرات الکترونیک مستقیماً پیام بفرستید.",
+      chatWelcome: "سلام! 👋 برای شروع گفت‌وگو، نام و شماره تماس خود را وارد کرده و یکی از ۴ موضوع زیر را انتخاب کنید.",
       chatNow: "هم‌اکنون",
       chip1: "🌱 پروژه IoT و گلخانه هوشمند",
       chip2: "🐍 آموزش برنامه‌نویسی پایتون",
@@ -446,8 +452,8 @@
         "<strong>ذخیره‌سازی پایدار و خروجی اکسل:</strong> ثبت تاریخچه در سیستم فایل LittleFS با امکان دانلود مستقیم log.csv و حفظ انرژی تجمعی (kWh) در حافظه NVS پس از قطع برق.",
         "<strong>کالیبراسیون منعطف و تعرفه زنده:</strong> حذف نویز جریان‌های نزدیک به صفر، قابلیت تنظیم تعرفه برق در لحظه و معماری ماژولار آماده ارتقا به سه‌فاز و MQTT."
       ],
-      tagsEn: ["ESP32 DevKit", "C++ / Arduino", "SCT-013-000", "LittleFS & NVS", "mDNS Embedded Web", "RMS DSP"],
-      tagsFa: ["ESP32 DevKit", "C++ / Arduino", "SCT-013-000", "LittleFS & NVS", "وب‌سرور داخلی", "پردازش سیگنال RMS"],
+      tagsEn: ["ESP32 DevKit", "Embedded Firmware", "SCT-013-000", "LittleFS & NVS", "mDNS Embedded Web", "RMS DSP"],
+      tagsFa: ["ESP32 DevKit", "فریمور توکار", "SCT-013-000", "LittleFS & NVS", "وب‌سرور داخلی", "پردازش سیگنال RMS"],
       images: [
         "assets/img/esp32-energy-monitor.png"
       ],
@@ -998,7 +1004,9 @@
       if (e.key === "Escape") { closeCertModal(); closeProjectModal(); }
     });
 
-    // 5. Floating Support Chat Widget
+    // 5. Floating Support Chat Widget (Cloudflare Worker + D1 Live Backend, Same Visual Design)
+    const API_BASE = (window.MRTECH_CHAT_API_BASE || "").replace(/\/$/, "");
+    const CHAT_STORAGE_KEY = "mrtech_chat_session_v1";
     const chatWindow = document.getElementById("chatWindow");
     const chatLauncher = document.getElementById("chatLauncher");
     const chatClose = document.getElementById("chatClose");
@@ -1006,73 +1014,276 @@
     const chatMessages = document.getElementById("chatMessages");
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
+    const chatPreform = document.getElementById("chatPreform");
+    const chatUserName = document.getElementById("chatUserName");
+    const chatUserPhone = document.getElementById("chatUserPhone");
+    const chatPreformErr = document.getElementById("chatPreformErr");
+    const chatChips = document.getElementById("chatChips");
+    const chatUnreadBadge = document.getElementById("chatUnreadBadge");
+    const chatSoundToggle = document.getElementById("chatSoundToggle");
+    const chatOnlineDot = document.getElementById("chatOnlineDot");
+    const chatStatusText = document.getElementById("chatStatusText");
 
-    function toggleChat(forceState) {
-      const isOpen = typeof forceState === "boolean" ? forceState : !chatWindow.classList.contains("open");
-      chatWindow.classList.toggle("open", isOpen);
-      chatWindow.setAttribute("aria-hidden", String(!isOpen));
+    let chatSession = null;
+    try { chatSession = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || "null"); } catch (_) {}
+    let selectedTopic = chatSession && chatSession.topic ? chatSession.topic : "";
+    let lastMessageId = 0;
+    const renderedMsgIds = new Set();
+    let soundEnabled = true;
+    let typingDebounce = null;
+    let clientUnread = 0;
+    const basePageTitle = document.title;
+
+    function toEnDigits(str) {
+      return String(str || "")
+        .replace(/[۰-۹]/g, (d) => "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)])
+        .replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]);
     }
 
-    chatLauncher.addEventListener("click", () => toggleChat());
-    chatClose.addEventListener("click", () => toggleChat(false));
-    heroChatBtn.addEventListener("click", () => toggleChat(true));
+    function normalizeIranPhone(raw) {
+      let p = toEnDigits(raw).replace(/[\s\-()]/g, "");
+      if (p.startsWith("+98")) p = "0" + p.slice(3);
+      else if (p.startsWith("0098")) p = "0" + p.slice(4);
+      else if (p.startsWith("98") && p.length === 12) p = "0" + p.slice(2);
+      else if (p.startsWith("9") && p.length === 10) p = "0" + p;
+      return /^09\d{9}$/.test(p) ? p : null;
+    }
 
-    function addChatMessage(text, type, whatsappForward) {
-      const msg = document.createElement("div");
-      msg.className = `msg msg-${type}`;
-      const p = document.createElement("p");
-      p.textContent = text;
-      msg.appendChild(p);
+    function playSoftChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 640;
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.19);
+      } catch (_) {}
+    }
 
-      if (whatsappForward) {
-        const link = document.createElement("a");
-        link.href = `https://wa.me/989032562558?text=${encodeURIComponent(whatsappForward)}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "msg-action-link";
-        link.textContent = currentLang === "fa" ? "ارسال مستقیم در واتساپ ↗" : "Send via WhatsApp ↗";
-        msg.appendChild(link);
+    function updateUnreadBadge(count) {
+      clientUnread = Math.max(0, count);
+      if (chatUnreadBadge) {
+        chatUnreadBadge.textContent = String(clientUnread);
+        chatUnreadBadge.hidden = clientUnread === 0;
       }
+      if (clientUnread > 0) {
+        document.title = `(${clientUnread}) پیام جدید از آریا — ${basePageTitle}`;
+      } else {
+        const t = PORTFOLIO_I18N[currentLang];
+        document.title = (t && t.pageTitle) ? t.pageTitle : basePageTitle;
+      }
+    }
+
+    function addChatMessage(msgObj) {
+      if (msgObj.id && renderedMsgIds.has(msgObj.id)) return;
+      if (msgObj.id) {
+        renderedMsgIds.add(msgObj.id);
+        lastMessageId = Math.max(lastMessageId, Number(msgObj.id));
+      }
+      const msg = document.createElement("div");
+      const cls = msgObj.sender === "client" ? "msg-user" : msgObj.sender === "auto" ? "msg-auto" : "msg-bot";
+      msg.className = `msg ${cls}`;
+
+      const p = document.createElement("p");
+      p.textContent = String(msgObj.body || "");
+      msg.appendChild(p);
 
       const time = document.createElement("span");
       time.className = "msg-time";
-      time.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const dt = msgObj.created_at ? new Date(msgObj.created_at) : new Date();
+      time.textContent = dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       msg.appendChild(time);
 
       chatMessages.appendChild(msg);
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const userMsg = currentLang === "fa" ? chip.getAttribute("data-msg-fa") : chip.getAttribute("data-msg-en");
-        addChatMessage(userMsg, "user");
+    function markSessionActiveUI() {
+      if (chatPreform) chatPreform.hidden = true;
+      if (chatChips) chatChips.hidden = true;
+    }
 
-        setTimeout(() => {
-          const reply =
-            currentLang === "fa"
-              ? "ممنون از پیام شما! برای بررسی سریع و ارسال جزئیات می‌توانید همین پیام را مستقیماً به واتساپ من بفرستید:"
-              : "Thanks for reaching out! Forward this inquiry directly to my WhatsApp for the fastest response:";
-          addChatMessage(reply, "bot", userMsg);
-        }, 380);
+    function toggleChat(forceState) {
+      const isOpen = typeof forceState === "boolean" ? forceState : !chatWindow.classList.contains("open");
+      chatWindow.classList.toggle("open", isOpen);
+      chatWindow.setAttribute("aria-hidden", String(!isOpen));
+      if (isOpen) {
+        updateUnreadBadge(0);
+        if (chatSession && chatSession.threadId) pollChatMessages(true);
+      }
+    }
+
+    chatLauncher.addEventListener("click", () => toggleChat());
+    chatClose.addEventListener("click", () => toggleChat(false));
+    if (heroChatBtn) heroChatBtn.addEventListener("click", () => toggleChat(true));
+    if (chatSoundToggle) {
+      chatSoundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        chatSoundToggle.textContent = soundEnabled ? "🔔" : "🔕";
+      });
+    }
+
+    document.querySelectorAll("#chatChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#chatChips .chip").forEach((c) => c.classList.remove("is-selected"));
+        chip.classList.add("is-selected");
+        selectedTopic = chip.getAttribute("data-topic") || chip.textContent.trim();
+        if (chatPreformErr) chatPreformErr.textContent = "";
+        chatInput.focus();
       });
     });
 
-    chatForm.addEventListener("submit", (e) => {
+    async function chatApi(path, method = "GET", body = null) {
+      if (!API_BASE || API_BASE.includes("YOUR-SUBDOMAIN")) {
+        throw new Error("API_NOT_CONFIGURED");
+      }
+      const headers = { "Content-Type": "application/json" };
+      if (chatSession && chatSession.clientToken) {
+        headers["X-Client-Token"] = chatSession.clientToken;
+      }
+      const res = await fetch(`${API_BASE}${path}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP_${res.status}`);
+      return data;
+    }
+
+    async function ensureChatSession() {
+      if (chatSession && chatSession.threadId && chatSession.clientToken) return true;
+      const name = (chatUserName ? chatUserName.value : "").trim();
+      const phone = normalizeIranPhone(chatUserPhone ? chatUserPhone.value : "");
+      if (name.length < 2) {
+        if (chatPreformErr) chatPreformErr.textContent = currentLang === "fa" ? "لطفاً نام خود را وارد کنید." : "Please enter your name.";
+        if (chatUserName) chatUserName.focus();
+        return false;
+      }
+      if (!phone) {
+        if (chatPreformErr) chatPreformErr.textContent = currentLang === "fa" ? "لطفاً شماره موبایل معتبر وارد کنید (مثلاً 09123456789)." : "Please enter a valid Iranian mobile number (e.g. 09123456789).";
+        if (chatUserPhone) chatUserPhone.focus();
+        return false;
+      }
+      if (!selectedTopic) {
+        if (chatPreformErr) chatPreformErr.textContent = currentLang === "fa" ? "لطفاً یکی از ۴ موضوع پیشنهادی را انتخاب کنید." : "Please select one of the 4 topics below.";
+        return false;
+      }
+      if (chatPreformErr) chatPreformErr.textContent = "";
+      const data = await chatApi("/api/public/start", "POST", {
+        name,
+        phone,
+        topic: selectedTopic,
+        source: document.title || window.location.pathname,
+        lang: currentLang || "fa",
+        device: window.innerWidth <= 768 ? "موبایل" : "دسکتاپ"
+      });
+      chatSession = {
+        threadId: data.threadId,
+        clientToken: data.clientToken,
+        name,
+        phone,
+        topic: selectedTopic
+      };
+      localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatSession));
+      markSessionActiveUI();
+      return true;
+    }
+
+    async function pollChatMessages(markRead = false) {
+      if (!chatSession || !chatSession.threadId) return;
+      try {
+        const q = `/api/public/messages?threadId=${encodeURIComponent(chatSession.threadId)}&after=${lastMessageId}${markRead ? "&markRead=1" : ""}`;
+        const data = await chatApi(q, "GET");
+        if (chatOnlineDot && chatStatusText) {
+          chatOnlineDot.style.background = data.adminOnline ? "#22C55E" : "#94A0B2";
+          if (data.adminTyping) {
+            chatStatusText.textContent = currentLang === "fa" ? "در حال تایپ..." : "Typing...";
+          } else if (data.adminOnline) {
+            chatStatusText.textContent = currentLang === "fa" ? "پاسخگوی مستقیم • آنلاین" : "Direct Desk • Online";
+          } else {
+            chatStatusText.textContent = currentLang === "fa" ? "آفلاین" : "Offline";
+          }
+        }
+        let incomingCount = 0;
+        (data.messages || []).forEach((m) => {
+          if (!renderedMsgIds.has(m.id)) {
+            addChatMessage(m);
+            if (m.sender === "admin" || m.sender === "auto") incomingCount++;
+          }
+        });
+        if (incomingCount > 0) {
+          playSoftChime();
+          if (!chatWindow.classList.contains("open") || document.hidden) {
+            updateUnreadBadge(clientUnread + incomingCount);
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function sendClientHeartbeat(typing = false) {
+      if (!chatSession || !chatSession.threadId || document.hidden) return;
+      try {
+        await chatApi("/api/public/heartbeat", "POST", { threadId: chatSession.threadId, typing });
+      } catch (_) {}
+    }
+
+    chatInput.addEventListener("input", () => {
+      if (!chatSession || !chatSession.threadId) return;
+      clearTimeout(typingDebounce);
+      typingDebounce = setTimeout(() => sendClientHeartbeat(true), 450);
+    });
+
+    chatForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const val = chatInput.value.trim();
       if (!val) return;
-      addChatMessage(val, "user");
-      chatInput.value = "";
-
-      setTimeout(() => {
-        const reply =
-          currentLang === "fa"
-            ? "پیام شما ثبت شد. برای ارسال مستقیم به آریا روی لینک زیر بزنید:"
-            : "Message noted! Click below to send this directly to Ariya on WhatsApp:";
-        addChatMessage(reply, "bot", val);
-      }, 420);
+      try {
+        const ready = await ensureChatSession();
+        if (!ready) return;
+        chatInput.value = "";
+        const data = await chatApi("/api/public/messages", "POST", {
+          threadId: chatSession.threadId,
+          body: val
+        });
+        if (data.message) addChatMessage(data.message);
+        if (data.autoReply) addChatMessage(data.autoReply);
+      } catch (_) {
+        // حفظ پیام کاربر در صورت خطای شبکه + نمایش راهنمای تماس
+        chatInput.value = val;
+        addChatMessage({
+          sender: "auto",
+          body: "ارتباط موقتاً برقرار نشد و پیام شما در کادر حفظ شده است. لطفاً کمی بعد دوباره تلاش کنید یا با شماره 09032562558 تماس بگیرید یا به آیدی تلگرام @mr_a13x پیام بدید."
+        });
+      }
     });
+
+    if (chatSession && chatSession.threadId) {
+      markSessionActiveUI();
+      pollChatMessages(false);
+    }
+
+    // Polling سبک: هنگام باز بودن باکس هر ۴ ثانیه، هنگام بسته بودن هر ۱۵ ثانیه (در پس‌زمینه تب کاهش‌یافته)
+    let pollTick = 0;
+    setInterval(() => {
+      pollTick++;
+      const isOpen = chatWindow.classList.contains("open");
+      if (isOpen && !document.hidden) {
+        pollChatMessages(true);
+      } else if (pollTick % 4 === 0) {
+        pollChatMessages(false);
+      }
+    }, 4000);
+
+    setInterval(() => sendClientHeartbeat(false), 18000);
 
 
     // Full-Viewport Scroll-Driven 3D Background Frame Sequence (96 Frames)

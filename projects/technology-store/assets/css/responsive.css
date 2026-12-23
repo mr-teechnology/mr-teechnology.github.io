@@ -64,3 +64,165 @@
   .hero-slide-right .hero-slide-content, .hero-slide-left .hero-slide-content { right: 6%; left: 6%; width: auto; max-width: 88%; text-align: right; }
   .toast-container { right: 12px; left: 12px; bottom: 14px; }
 }
+
+
+/* ==========================================================================
+   MR.TEECHNOLOGY MOBILE QA FIXES (Desktop Untouched)
+   - Align mobile header icons & corner badges
+   - Prevent search placeholder left clipping
+   - Hero contrast overlay on bright blue fans & move arrows off text
+   - Balanced 5x2 categories grid (no orphaned 10th item)
+   - Single-line section header + view-all arrow
+   - Balanced product cards & non-overlapping carousel arrows + AIO banner fix
+   ========================================================================== */
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: clip;
+  }
+
+  .header-main-bar {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .header-action-btn,
+  .mobile-menu-toggle {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .header-action-btn .badge,
+  .header-action-btn .action-badge,
+  .header-action-btn .count-badge,
+  .header-badge {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    left: auto !important;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 0.68rem;
+    line-height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-search-form {
+    width: 100%;
+  }
+
+  .header-search-input {
+    font-size: 0.82rem !important;
+    padding: 9px 12px !important;
+    min-width: 0;
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+
+  /* Hero contrast & non-overlapping arrows */
+  .hero-slider .hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(270deg, rgba(6, 12, 24, 0.9) 0%, rgba(6, 12, 24, 0.62) 56%, rgba(6, 12, 24, 0.18) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-slide-content,
+  .hero-laptop-right {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 34px;
+  }
+
+  .hero-arrow {
+    top: auto !important;
+    bottom: 12px !important;
+    transform: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    z-index: 5;
+  }
+
+  /* Balanced 5x2 grid for 10 categories (no orphan on last row) */
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* Single-line section header + view-all link */
+  .section-header {
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-header h2,
+  .section-title {
+    font-size: 1.05rem !important;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .section-header a,
+  .section-link,
+  .view-all-link {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+    font-size: 0.8rem !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Balanced product card height & clean carousel controls */
+  .product-card {
+    padding: 12px !important;
+  }
+
+  .product-img-wrap,
+  .product-card-img,
+  .product-thumb {
+    height: 165px !important;
+    min-height: 165px !important;
+    padding: 10px !important;
+  }
+
+  .carousel-wrap {
+    padding-inline: 4px;
+  }
+
+  .carousel-nav {
+    top: 95px !important;
+    width: 28px !important;
+    height: 34px !important;
+    background: rgba(10, 17, 32, 0.88) !important;
+  }
+
+  /* AIO & promo banners: zero image cropping */
+  .promo-vertical-banner img,
+  .promo-banner img,
+  .side-promo-img {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 180px;
+    object-fit: contain !important;
+    position: static !important;
+  }
+}
